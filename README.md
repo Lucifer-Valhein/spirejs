@@ -107,7 +107,7 @@ npm run start:bun   # or: npm start (Node 22+)
 
 ```bash
 npm install
-npm run build:wasm --workspace=@spirejs/demo-app   # optional: rebuild Rust WASM demo
+npm run build:wasm --workspace=@spire-ts/demo-app   # optional: rebuild Rust WASM demo
 npm test
 bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 ```
@@ -119,17 +119,17 @@ bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 | Package | Description |
 | :--- | :--- |
 | `packages/compiler-go` | Native Go AOT compiler CLI (`spire-go generate` / `spire-go dev`) — goroutine-parallel TS parser, DI solver, inline validators, OpenAPI 3.1 & RPC client emitter |
-| `@spirejs/core` | Dual-compatible decorators (TC39 Stage 3 & legacy), `AsyncLocalStorage` context, AOT container, AOP (`@Transactional`, `@RateLimit`, `@Cacheable`), `CacheAdapter` (`InMemory` / `Redis`), `SpireLogger` |
-| `@spirejs/http` | Zero-allocation Node fast-path + WinterTC Fetch (`Bun.serve`), CORS, Security Headers, Static Files, `onRequestComplete` telemetry hook, `globalPrefix`, `RawBody`, Guards, Interceptors, ExceptionFilter, Actuator & Swagger UI (`/docs`) |
-| `@spirejs/auth` | Zero-dependency HS256 `JwtService`, scrypt `PasswordHasher`, `BearerJwtAuthAdapter`, and pluggable `AuthAdapter` contract |
-| `@spirejs/config` | Zero-dependency typed `.env` `ConfigService` |
-| `@spirejs/data` | `TransactionManager` adapters for **Drizzle, Prisma, Kysely, Sequelize, and Node 22 SQLite** |
-| `@spirejs/storage` | Pluggable `StorageAdapter` (`LocalStorageAdapter` + S3/R2/MinIO `S3StorageAdapter`) |
-| `@spirejs/queues` | `@Processor` / `@Job` + `BullMqQueueDriver`, `InMemoryQueueDriver`, and 5-field `CronScheduler` (`@Cron`) |
-| `@spirejs/ws` | `@WebSocketGateway` / `@SubscribeMessage` + `RealtimeHub` + `attachSocketIo` bridge |
-| `@spirejs/polyglot` | Zero-dependency WebAssembly service loader for Rust / Go / Zig modules |
-| `@spirejs/testing` | Zero-socket in-process `createTestClient(app)` harness |
-| `@spirejs/adapter-tests` | Zero-dependency conformance test kit for verifying community & official adapters |
+| `@spire-ts/core` | Dual-compatible decorators (TC39 Stage 3 & legacy), `AsyncLocalStorage` context, AOT container, AOP (`@Transactional`, `@RateLimit`, `@Cacheable`), `CacheAdapter` (`InMemory` / `Redis`), `SpireLogger` |
+| `@spire-ts/http` | Zero-allocation Node fast-path + WinterTC Fetch (`Bun.serve`), CORS, Security Headers, Static Files, `onRequestComplete` telemetry hook, `globalPrefix`, `RawBody`, Guards, Interceptors, ExceptionFilter, Actuator & Swagger UI (`/docs`) |
+| `@spire-ts/auth` | Zero-dependency HS256 `JwtService`, scrypt `PasswordHasher`, `BearerJwtAuthAdapter`, and pluggable `AuthAdapter` contract |
+| `@spire-ts/config` | Zero-dependency typed `.env` `ConfigService` |
+| `@spire-ts/data` | `TransactionManager` adapters for **Drizzle, Prisma, Kysely, Sequelize, and Node 22 SQLite** |
+| `@spire-ts/storage` | Pluggable `StorageAdapter` (`LocalStorageAdapter` + S3/R2/MinIO `S3StorageAdapter`) |
+| `@spire-ts/queues` | `@Processor` / `@Job` + `BullMqQueueDriver`, `InMemoryQueueDriver`, and 5-field `CronScheduler` (`@Cron`) |
+| `@spire-ts/ws` | `@WebSocketGateway` / `@SubscribeMessage` + `RealtimeHub` + `attachSocketIo` bridge |
+| `@spire-ts/polyglot` | Zero-dependency WebAssembly service loader for Rust / Go / Zig modules |
+| `@spire-ts/testing` | Zero-socket in-process `createTestClient(app)` harness |
+| `@spire-ts/adapter-tests` | Zero-dependency conformance test kit for verifying community & official adapters |
 | `create-spirejs` | Zero-dependency project scaffolder CLI |
 
 ---

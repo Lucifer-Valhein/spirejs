@@ -1,5 +1,5 @@
-import { Job, Processor } from '@spirejs/core';
-import type { QueueJob } from '@spirejs/queues';
+import { Job, Processor } from '@spire-ts/core';
+import type { QueueJob } from '@spire-ts/queues';
 
 @Processor('shopify-sync')
 export class ShopifySyncProcessor {

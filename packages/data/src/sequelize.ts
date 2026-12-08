@@ -1,4 +1,4 @@
-import { SpireContext, type TransactionManager } from '@spirejs/core';
+import { SpireContext, type TransactionManager } from '@spire-ts/core';
 
 export interface SequelizeLike<TTx = unknown> {
   transaction<T>(autoCallback: (t: TTx) => Promise<T>): Promise<T>;
@@ -14,7 +14,7 @@ export function currentSequelizeTransaction<TTx = unknown>(): TTx | undefined {
 
 /**
  * Plug-and-play TransactionManager adapter for Sequelize (MySQL, PostgreSQL, MariaDB).
- * Duck-typed so @spirejs/data stays zero-dependency while integrating directly with existing Sequelize apps.
+ * Duck-typed so @spire-ts/data stays zero-dependency while integrating directly with existing Sequelize apps.
  */
 export class SequelizeTransactionManager<TTx = unknown> implements TransactionManager {
   constructor(public readonly sequelize: SequelizeLike<TTx>) {}

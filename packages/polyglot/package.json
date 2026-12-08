@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/polyglot",
+  "name": "@spire-ts/polyglot",
   "version": "0.3.0",
   "type": "module",
   "main": "./dist/index.js",

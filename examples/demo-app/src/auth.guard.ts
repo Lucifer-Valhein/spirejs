@@ -1,5 +1,5 @@
-import { Guard, UnauthorizedError, type CanActivate, type ExecutionContext } from '@spirejs/core';
-import { ConfigService } from '@spirejs/config';
+import { Guard, UnauthorizedError, type CanActivate, type ExecutionContext } from '@spire-ts/core';
+import { ConfigService } from '@spire-ts/config';
 
 @Guard()
 export class ApiKeyGuard implements CanActivate {

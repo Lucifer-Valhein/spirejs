@@ -74,7 +74,7 @@ export interface S3AdapterOptions {
 
 /**
  * Duck-typed S3-compatible StorageAdapter (AWS S3, Cloudflare R2, MinIO, Spaces).
- * Zero hard dependency on @aws-sdk/client-s3 inside @spirejs/storage.
+ * Zero hard dependency on @aws-sdk/client-s3 inside @spire-ts/storage.
  */
 export class S3StorageAdapter implements StorageAdapter {
   constructor(private readonly opts: S3AdapterOptions) {}

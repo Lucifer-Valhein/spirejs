@@ -12,7 +12,7 @@ SpireJS's philosophy is simple: **keep the compiler and core tiny, fast, and zer
 - [x] Auto-generated OpenAPI 3.1 (`openapi.json`), Swagger UI (`/docs`), and end-to-end typed RPC client (`client.gen.ts`)
 - [x] Daily-driver built-in adapters: Drizzle, Prisma, Kysely, Sequelize, SQLite, HS256 JWT + scrypt Auth, Local/S3 Storage, In-Memory & Redis `@Cacheable`, BullMQ & In-Memory Queues, `@Cron`, Socket.io WebSockets, Rust/Go/Zig WASM polyglot services
 - [x] Cross-platform `spire-go` release binaries (Linux, macOS, Windows)
-- [x] `@spirejs/adapter-tests` zero-dependency conformance test kit
+- [x] `@spire-ts/adapter-tests` zero-dependency conformance test kit
 
 ---
 
@@ -20,7 +20,7 @@ SpireJS's philosophy is simple: **keep the compiler and core tiny, fast, and zer
 - [ ] **npm Registry Publication** under an official scoped namespace with `--provenance`
 - [ ] **Zero-Go CLI Wrapper**: platform-specific optional npm binary packages for `spire-go` (esbuild / Biome pattern)
 - [ ] **`create-spirejs` Interactive Templates**: minimal API, Drizzle + Postgres, Bun + SQLite, Polyglot Rust WASM
-- [ ] **Streaming & SSE Support**: `@Sse()` Server-Sent Events and chunked stream responses in `@spirejs/http`
+- [ ] **Streaming & SSE Support**: `@Sse()` Server-Sent Events and chunked stream responses in `@spire-ts/http`
 - [ ] **Multipart File Upload Parser**: zero-dependency `multipart/form-data` helper wired directly to `StorageAdapter`
 - [ ] **Compiler Diagnostics Polish**: source-mapped line/column caret diagnostics in `spire-go`
 

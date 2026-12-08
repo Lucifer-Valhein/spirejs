@@ -1,4 +1,4 @@
-import { Cron, Service } from '@spirejs/core';
+import { Cron, Service } from '@spire-ts/core';
 
 @Service()
 export class InventoryReconcileCron {

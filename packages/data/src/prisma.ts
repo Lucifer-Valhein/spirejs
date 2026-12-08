@@ -1,4 +1,4 @@
-import { SpireContext, type TransactionManager } from '@spirejs/core';
+import { SpireContext, type TransactionManager } from '@spire-ts/core';
 
 export interface PrismaClientLike<TTx = unknown> {
   $transaction<T>(fn: (tx: TTx) => Promise<T>): Promise<T>;

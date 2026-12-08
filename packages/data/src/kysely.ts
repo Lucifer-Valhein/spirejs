@@ -1,4 +1,4 @@
-import { SpireContext, type TransactionManager } from '@spirejs/core';
+import { SpireContext, type TransactionManager } from '@spire-ts/core';
 
 export interface KyselyDbLike<TTx = unknown> {
   transaction(): {

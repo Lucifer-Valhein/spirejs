@@ -1,6 +1,6 @@
 /**
  * Pure TypeScript domain contracts — ZERO DTO classes, ZERO class-validator,
- * ZERO reflect-metadata. @spirejs/compiler reads these directly at build time.
+ * ZERO reflect-metadata. @spire-ts/compiler reads these directly at build time.
  */
 
 export type Currency = 'USD' | 'EUR';

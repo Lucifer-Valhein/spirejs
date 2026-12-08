@@ -1,4 +1,4 @@
-import { Interceptor, type SpireInterceptor, type ExecutionContext } from '@spirejs/core';
+import { Interceptor, type SpireInterceptor, type ExecutionContext } from '@spire-ts/core';
 
 @Interceptor()
 export class AuditInterceptor implements SpireInterceptor {

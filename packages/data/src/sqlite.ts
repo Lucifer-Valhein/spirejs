@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { SpireContext, type TransactionManager } from '@spirejs/core';
+import { SpireContext, type TransactionManager } from '@spire-ts/core';
 
 export interface SqliteTransactionHandle {
   readonly db: DatabaseSync;

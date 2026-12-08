@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/storage",
+  "name": "@spire-ts/storage",
   "version": "0.3.0",
   "license": "MIT",
   "description": "Pluggable file & object storage adapter contracts (Local Disk + S3/R2/MinIO) for SpireJS.",

@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { BadRequestError, HttpError } from '@spirejs/core';
+import { BadRequestError, HttpError } from '@spire-ts/core';
 import type { SpireApp, ServerHandle } from '../types.js';
 
 function readNodeBodyBuffer(req: IncomingMessage, maxBytes: number): Promise<Buffer> {

@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { UnauthorizedError, type CanActivate, type ExecutionContext } from '@spirejs/core';
+import { UnauthorizedError, type CanActivate, type ExecutionContext } from '@spire-ts/core';
 
 /**
  * Pluggable authentication adapter contract.

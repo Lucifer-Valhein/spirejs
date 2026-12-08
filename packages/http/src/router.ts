@@ -9,7 +9,7 @@ import {
   RateLimitError,
   type SpireInterceptor,
   type ExecutionContext,
-} from '@spirejs/core';
+} from '@spire-ts/core';
 import { swaggerUiHtml } from './responses.js';
 import type {
   SpireApp,

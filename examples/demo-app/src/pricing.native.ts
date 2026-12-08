@@ -1,4 +1,4 @@
-import { NativeService } from '@spirejs/core';
+import { NativeService } from '@spire-ts/core';
 import type { IPricingEngine } from './contracts.js';
 
 /**

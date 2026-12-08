@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { Controller, Post, UnauthorizedError } from '@spirejs/core';
-import { ConfigService } from '@spirejs/config';
-import type { Headers, RawBody } from '@spirejs/http';
+import { Controller, Post, UnauthorizedError } from '@spire-ts/core';
+import { ConfigService } from '@spire-ts/config';
+import type { Headers, RawBody } from '@spire-ts/http';
 
 export interface WebhookAck {
   verified: boolean;

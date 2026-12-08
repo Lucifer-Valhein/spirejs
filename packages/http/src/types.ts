@@ -3,10 +3,10 @@ import type {
   SpireInterceptor,
   CanActivate,
   ExecutionContext,
-} from '@spirejs/core';
+} from '@spire-ts/core';
 
 /**
- * Compile-time parameter binding types recognized by @spirejs/compiler-go.
+ * Compile-time parameter binding types recognized by @spire-ts/compiler-go.
  * Zero runtime overhead — erased completely to plain types.
  */
 export type Body<T> = T;

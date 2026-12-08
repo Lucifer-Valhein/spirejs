@@ -1,5 +1,5 @@
-import { SqliteTransactionManager } from '@spirejs/data';
-import { startServer } from '@spirejs/http';
+import { SqliteTransactionManager } from '@spire-ts/data';
+import { startServer } from '@spire-ts/http';
 import { createApp } from './generated/app.gen.js';
 
 async function bootstrap() {

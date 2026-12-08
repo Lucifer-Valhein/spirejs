@@ -1,4 +1,4 @@
-import type { SpireApp } from '@spirejs/http';
+import type { SpireApp } from '@spire-ts/http';
 
 export interface TestRequestOptions {
   headers?: Record<string, string>;

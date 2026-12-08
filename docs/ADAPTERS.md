@@ -8,14 +8,14 @@ SpireJS keeps its core tiny and zero-bloat by defining **clean, duck-typed adapt
 
 | Layer | Contract Interface | Built-In / Ready Adapters | Package |
 | :--- | :--- | :--- | :--- |
-| **Database Transactions** | `TransactionManager` | `DrizzleTransactionManager`, `PrismaTransactionManager`, `KyselyTransactionManager`, `SequelizeTransactionManager`, `SqliteTransactionManager` | `@spirejs/data` |
-| **Caching (`@Cacheable`)** | `CacheAdapter` | `InMemoryCacheAdapter` (LRU + TTL), `RedisCacheAdapter` (`ioredis` / `node-redis`) | `@spirejs/core` |
-| **Rate Limiting (`@RateLimit`)** | `RateLimiterAdapter` | `InMemoryRateLimiter` (sliding-window, tenant-aware) | `@spirejs/core` |
-| **Authentication** | `AuthAdapter<TUser>` | `JwtService` (HS256), `BearerJwtAuthAdapter`, `PasswordHasher` (`scrypt`) | `@spirejs/auth` |
-| **File & Object Storage** | `StorageAdapter` | `LocalStorageAdapter` (path-traversal safe), `S3StorageAdapter` (AWS S3 / R2 / MinIO) | `@spirejs/storage` |
-| **Queues & Scheduling** | `QueueDriver` | `InMemoryQueueDriver`, `BullMqQueueDriver`, `CronScheduler` | `@spirejs/queues` |
-| **Real-Time / WebSockets** | `RealtimeHub` | `attachSocketIo` (Socket.io), in-memory room hub | `@spirejs/ws` |
-| **Observability / Telemetry** | `http.onRequestComplete` | Hook for OpenTelemetry, Prometheus, Datadog, Sentry | `@spirejs/http` |
+| **Database Transactions** | `TransactionManager` | `DrizzleTransactionManager`, `PrismaTransactionManager`, `KyselyTransactionManager`, `SequelizeTransactionManager`, `SqliteTransactionManager` | `@spire-ts/data` |
+| **Caching (`@Cacheable`)** | `CacheAdapter` | `InMemoryCacheAdapter` (LRU + TTL), `RedisCacheAdapter` (`ioredis` / `node-redis`) | `@spire-ts/core` |
+| **Rate Limiting (`@RateLimit`)** | `RateLimiterAdapter` | `InMemoryRateLimiter` (sliding-window, tenant-aware) | `@spire-ts/core` |
+| **Authentication** | `AuthAdapter<TUser>` | `JwtService` (HS256), `BearerJwtAuthAdapter`, `PasswordHasher` (`scrypt`) | `@spire-ts/auth` |
+| **File & Object Storage** | `StorageAdapter` | `LocalStorageAdapter` (path-traversal safe), `S3StorageAdapter` (AWS S3 / R2 / MinIO) | `@spire-ts/storage` |
+| **Queues & Scheduling** | `QueueDriver` | `InMemoryQueueDriver`, `BullMqQueueDriver`, `CronScheduler` | `@spire-ts/queues` |
+| **Real-Time / WebSockets** | `RealtimeHub` | `attachSocketIo` (Socket.io), in-memory room hub | `@spire-ts/ws` |
+| **Observability / Telemetry** | `http.onRequestComplete` | Hook for OpenTelemetry, Prometheus, Datadog, Sentry | `@spire-ts/http` |
 | **Any Third-Party Library** | `spire.json` `externalProviders` | Inject any npm SDK (`Stripe`, `OpenAI`, `Shopify`, `Redis`) directly with zero wrapper | `spire-go` |
 
 ---
@@ -25,8 +25,8 @@ SpireJS keeps its core tiny and zero-bloat by defining **clean, duck-typed adapt
 Every SpireJS adapter is a plain TypeScript class implementing one small interface — **no decorators, no `reflect-metadata`, no framework lock-in**:
 
 ```ts
-import type { AuthAdapter } from '@spirejs/auth';
-import type { ExecutionContext } from '@spirejs/core';
+import type { AuthAdapter } from '@spire-ts/auth';
+import type { ExecutionContext } from '@spire-ts/core';
 
 export class ClerkAuthAdapter implements AuthAdapter<{ userId: string }> {
   async verifyRequest(ctx: ExecutionContext) {
@@ -72,10 +72,10 @@ For any SDK that doesn't even need an adapter interface (e.g., `Stripe`, `Shopif
 
 ## Testing & Publishing Community Adapters
 
-Use `@spirejs/adapter-tests` to verify any custom adapter against SpireJS's official v1 contract before publishing it to npm:
+Use `@spire-ts/adapter-tests` to verify any custom adapter against SpireJS's official v1 contract before publishing it to npm:
 
 ```ts
-import { runCacheAdapterConformance } from '@spirejs/adapter-tests';
+import { runCacheAdapterConformance } from '@spire-ts/adapter-tests';
 import { MyCustomCache } from './index.js';
 
 await runCacheAdapterConformance(() => new MyCustomCache());

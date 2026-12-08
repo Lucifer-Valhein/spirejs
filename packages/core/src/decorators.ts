@@ -1,5 +1,5 @@
 /**
- * Dual-compatible compile-time marker decorators used by @spirejs/compiler-go.
+ * Dual-compatible compile-time marker decorators used by @spire-ts/compiler-go.
  *
  * Works seamlessly under BOTH:
  * - Modern TC39 Stage 3 decorators (`experimentalDecorators: false`, default in TS 5/7)

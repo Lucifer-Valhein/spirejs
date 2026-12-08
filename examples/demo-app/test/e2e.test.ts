@@ -9,15 +9,15 @@ import {
   createAuthGuard,
   JwtService,
   PasswordHasher,
-} from '@spirejs/auth';
+} from '@spire-ts/auth';
 import {
   SpireContext,
   SpireLogger,
   defaultRateLimiter,
   InMemoryCacheAdapter,
   invokeCacheable,
-} from '@spirejs/core';
-import { ConfigService } from '@spirejs/config';
+} from '@spire-ts/core';
+import { ConfigService } from '@spire-ts/config';
 import {
   DrizzleTransactionManager,
   KyselyTransactionManager,
@@ -25,12 +25,12 @@ import {
   SqliteTransactionManager,
   SequelizeTransactionManager,
   currentSequelizeTransaction,
-} from '@spirejs/data';
-import { download, renderTemplate, startServer, type SpireApp, type RequestMetric, type ServerHandle } from '@spirejs/http';
-import { CronScheduler, InMemoryQueueDriver } from '@spirejs/queues';
-import { LocalStorageAdapter } from '@spirejs/storage';
-import { createTestClient } from '@spirejs/testing';
-import { RealtimeHub, type SocketClient } from '@spirejs/ws';
+} from '@spire-ts/data';
+import { download, renderTemplate, startServer, type SpireApp, type RequestMetric, type ServerHandle } from '@spire-ts/http';
+import { CronScheduler, InMemoryQueueDriver } from '@spire-ts/queues';
+import { LocalStorageAdapter } from '@spire-ts/storage';
+import { createTestClient } from '@spire-ts/testing';
+import { RealtimeHub, type SocketClient } from '@spire-ts/ws';
 import { AuditInterceptor } from '../src/audit.interceptor.js';
 import { InventoryReconcileCron } from '../src/reconcile.cron.js';
 import { ShopifySyncProcessor } from '../src/sync.processor.js';
@@ -265,7 +265,7 @@ describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
     });
     assert.equal(observed, fakeTx);
 
-    // Zero-socket in-process @spirejs/testing client
+    // Zero-socket in-process @spire-ts/testing client
     const testClient = createTestClient(app);
     const res = await testClient.get<{ actor: string; permissions: string[] }>('/v1/orders/secure/whoami', {
       headers: { 'x-api-key': 'super-secret-merchant-key' },
@@ -318,7 +318,7 @@ describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(await htmlRes.text(), '<h1>Hello &lt;Merchant&gt;</h1>');
   });
 
-  it('verifies daily-driver adapters: Drizzle/Prisma/Kysely, @spirejs/auth JWT+scrypt, @spirejs/storage, CacheAdapter, Security Headers & Telemetry', async () => {
+  it('verifies daily-driver adapters: Drizzle/Prisma/Kysely, @spire-ts/auth JWT+scrypt, @spire-ts/storage, CacheAdapter, Security Headers & Telemetry', async () => {
     // 1. Security headers + telemetry hook recorded on requests
     const testClient = createTestClient(app);
     const hRes = await testClient.get('/health');
@@ -336,7 +336,7 @@ describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
     assert.deepEqual(await pMgr.runInTransaction(async (tx) => tx), { kind: 'prisma' });
     assert.deepEqual(await kMgr.runInTransaction(async (tx) => tx), { kind: 'kysely' });
 
-    // 3. @spirejs/auth JWT (HS256) + scrypt PasswordHasher + BearerJwtAuthAdapter
+    // 3. @spire-ts/auth JWT (HS256) + scrypt PasswordHasher + BearerJwtAuthAdapter
     const jwt = new JwtService('super-long-production-secret-key-2026');
     const token = jwt.sign({ userId: 7, role: 'admin' }, { expiresInSec: 60 });
     const claims = jwt.verify<{ userId: number; role: string }>(token);
@@ -364,7 +364,7 @@ describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(ok, true);
     assert.equal((state.get('user') as { userId: number }).userId, 7);
 
-    // 4. @spirejs/core CacheAdapter + invokeCacheable AOP
+    // 4. @spire-ts/core CacheAdapter + invokeCacheable AOP
     const cache = new InMemoryCacheAdapter();
     let computeCalls = 0;
     const r1 = await invokeCacheable({ key: 'k', ttlMs: 5000 }, [42], async () => ++computeCalls, cache);
@@ -373,7 +373,7 @@ describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(r2, 1);
     assert.equal(computeCalls, 1);
 
-    // 5. @spirejs/storage LocalStorageAdapter + path-traversal protection
+    // 5. @spire-ts/storage LocalStorageAdapter + path-traversal protection
     const tmpDir = mkdtempSync(join(tmpdir(), 'spire-storage-'));
     try {
       const storage = new LocalStorageAdapter(tmpDir);

@@ -1,5 +1,5 @@
-import { Repository, type LifecycleAware } from '@spirejs/core';
-import { currentDatabase, SqliteTransactionManager } from '@spirejs/data';
+import { Repository, type LifecycleAware } from '@spire-ts/core';
+import { currentDatabase, SqliteTransactionManager } from '@spire-ts/data';
 import type { Currency, IOrderRepository, OrderItemRecord, OrderRecord } from './contracts.js';
 
 @Repository()

@@ -1,5 +1,5 @@
-import { Controller, Get, Meta, Post, UseGuards, UseInterceptors } from '@spirejs/core';
-import type { Body, Context, Params, Query } from '@spirejs/http';
+import { Controller, Get, Meta, Post, UseGuards, UseInterceptors } from '@spire-ts/core';
+import type { Body, Context, Params, Query } from '@spire-ts/http';
 import { ApiKeyGuard } from './auth.guard.js';
 import { AuditInterceptor } from './audit.interceptor.js';
 import type { CreateOrderInput, Currency, IOrderService, OrderRecord } from './contracts.js';

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { InMemoryCacheAdapter, InMemoryRateLimiter } from '@spirejs/core';
-import { BearerJwtAuthAdapter, JwtService } from '@spirejs/auth';
-import { LocalStorageAdapter } from '@spirejs/storage';
-import { InMemoryQueueDriver } from '@spirejs/queues';
-import { SqliteTransactionManager } from '@spirejs/data';
+import { InMemoryCacheAdapter, InMemoryRateLimiter } from '@spire-ts/core';
+import { BearerJwtAuthAdapter, JwtService } from '@spire-ts/auth';
+import { LocalStorageAdapter } from '@spire-ts/storage';
+import { InMemoryQueueDriver } from '@spire-ts/queues';
+import { SqliteTransactionManager } from '@spire-ts/data';
 import {
   runAuthAdapterConformance,
   runCacheAdapterConformance,
@@ -17,7 +17,7 @@ import {
   runTransactionManagerConformance,
 } from '../src/index.js';
 
-describe('@spirejs/adapter-tests — Built-In Adapter Conformance', () => {
+describe('@spire-ts/adapter-tests — Built-In Adapter Conformance', () => {
   it('InMemoryCacheAdapter passes CacheAdapter conformance', async () => {
     const report = await runCacheAdapterConformance(() => new InMemoryCacheAdapter());
     assert.equal(report.passed, report.total);

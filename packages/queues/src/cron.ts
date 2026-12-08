@@ -1,4 +1,4 @@
-import type { LifecycleAware } from '@spirejs/core';
+import type { LifecycleAware } from '@spire-ts/core';
 
 export interface ScheduledCronJob {
   readonly name: string;

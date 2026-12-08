@@ -1,4 +1,4 @@
-import type { LifecycleAware } from '@spirejs/core';
+import type { LifecycleAware } from '@spire-ts/core';
 import type { EnqueueOptions, JobHandler, QueueDriver } from './index.js';
 
 export interface BullMqQueueLike {

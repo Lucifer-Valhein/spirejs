@@ -1,4 +1,4 @@
-import { SpireContext, type TransactionManager } from '@spirejs/core';
+import { SpireContext, type TransactionManager } from '@spire-ts/core';
 
 export interface DrizzleDbLike<TTx = unknown> {
   transaction<T>(callback: (tx: TTx) => Promise<T>): Promise<T>;

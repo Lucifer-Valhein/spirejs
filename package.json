@@ -12,12 +12,12 @@
     "build:go": "cd packages/compiler-go && go build -o bin/spire-go .",
     "build:binaries": "./scripts/build-binaries.sh",
     "test:go": "cd packages/compiler-go && go test -v ./...",
-    "build": "npm run build:go && npm run build --workspace=@spirejs/core && npm run build --workspace=@spirejs/config && npm run build --workspace=@spirejs/auth && npm run build --workspace=@spirejs/data && npm run build --workspace=@spirejs/http && npm run build --workspace=@spirejs/polyglot && npm run build --workspace=@spirejs/queues && npm run build --workspace=@spirejs/storage && npm run build --workspace=@spirejs/ws && npm run build --workspace=@spirejs/testing && npm run build --workspace=@spirejs/adapter-tests && npm run build --workspace=create-spirejs && npm run build --workspace=@spirejs/compiler",
-    "test:adapters": "npm run test --workspace=@spirejs/adapter-tests",
-    "demo:generate": "npm run generate --workspace=@spirejs/demo-app",
-    "demo:generate:js": "npm run generate:js --workspace=@spirejs/demo-app",
-    "demo:build": "npm run build --workspace=@spirejs/demo-app",
-    "demo:test": "npm run test --workspace=@spirejs/demo-app",
+    "build": "npm run build:go && npm run build --workspace=@spire-ts/core && npm run build --workspace=@spire-ts/config && npm run build --workspace=@spire-ts/auth && npm run build --workspace=@spire-ts/data && npm run build --workspace=@spire-ts/http && npm run build --workspace=@spire-ts/polyglot && npm run build --workspace=@spire-ts/queues && npm run build --workspace=@spire-ts/storage && npm run build --workspace=@spire-ts/ws && npm run build --workspace=@spire-ts/testing && npm run build --workspace=@spire-ts/adapter-tests && npm run build --workspace=create-spirejs && npm run build --workspace=@spire-ts/compiler",
+    "test:adapters": "npm run test --workspace=@spire-ts/adapter-tests",
+    "demo:generate": "npm run generate --workspace=@spire-ts/demo-app",
+    "demo:generate:js": "npm run generate:js --workspace=@spire-ts/demo-app",
+    "demo:build": "npm run build --workspace=@spire-ts/demo-app",
+    "demo:test": "npm run test --workspace=@spire-ts/demo-app",
     "test": "npm run test:go && npm run build && npm run test:adapters && npm run demo:generate && npm run demo:build && npm run demo:test"
   },
   "devDependencies": {

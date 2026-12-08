@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/adapter-tests",
+  "name": "@spire-ts/adapter-tests",
   "version": "0.3.0",
   "description": "Zero-dependency conformance test kit for verifying community & official SpireJS adapters (Cache, Storage, Auth, Queue, Transactions, Rate Limiting).",
   "type": "module",
@@ -12,13 +12,13 @@
     }
   },
   "dependencies": {
-    "@spirejs/auth": "*",
-    "@spirejs/core": "*",
-    "@spirejs/queues": "*",
-    "@spirejs/storage": "*"
+    "@spire-ts/auth": "^0.3.0",
+    "@spire-ts/core": "^0.3.0",
+    "@spire-ts/queues": "^0.3.0",
+    "@spire-ts/storage": "^0.3.0"
   },
   "devDependencies": {
-    "@spirejs/data": "*"
+    "@spire-ts/data": "^0.3.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

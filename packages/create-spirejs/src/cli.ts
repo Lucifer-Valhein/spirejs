@@ -36,12 +36,12 @@ function main(): void {
           test: 'npm run build && node --test dist/test/app.test.js',
         },
         dependencies: {
-          '@spirejs/config': '^0.2.0',
-          '@spirejs/core': '^0.2.0',
-          '@spirejs/http': '^0.2.0',
+          '@spire-ts/config': '^0.2.0',
+          '@spire-ts/core': '^0.2.0',
+          '@spire-ts/http': '^0.2.0',
         },
         devDependencies: {
-          '@spirejs/testing': '^0.2.0',
+          '@spire-ts/testing': '^0.2.0',
           '@types/node': '^22.10.0',
           typescript: '^7.0.2',
         },
@@ -93,7 +93,7 @@ export interface IGreetingService {
 }
 `,
 
-    'src/greeting.service.ts': `import { Service } from '@spirejs/core';
+    'src/greeting.service.ts': `import { Service } from '@spire-ts/core';
 import type { CreateGreetingInput, GreetingResponse, IGreetingService } from './contracts.js';
 
 @Service()
@@ -107,8 +107,8 @@ export class GreetingService implements IGreetingService {
 }
 `,
 
-    'src/greeting.controller.ts': `import { Controller, Get, Post } from '@spirejs/core';
-import type { Body, Query } from '@spirejs/http';
+    'src/greeting.controller.ts': `import { Controller, Get, Post } from '@spire-ts/core';
+import type { Body, Query } from '@spire-ts/http';
 import type { CreateGreetingInput, GreetingResponse, IGreetingService } from './contracts.js';
 
 @Controller('/greetings')
@@ -127,9 +127,9 @@ export class GreetingController {
 }
 `,
 
-    'src/main.ts': `import { ConfigService } from '@spirejs/config';
-import { SpireLogger } from '@spirejs/core';
-import { enableGracefulShutdown, startServer } from '@spirejs/http';
+    'src/main.ts': `import { ConfigService } from '@spire-ts/config';
+import { SpireLogger } from '@spire-ts/core';
+import { enableGracefulShutdown, startServer } from '@spire-ts/http';
 import { createApp } from './generated/app.gen.js';
 
 async function bootstrap() {
@@ -158,7 +158,7 @@ bootstrap().catch((err) => {
 
     'test/app.test.ts': `import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { createTestClient } from '@spirejs/testing';
+import { createTestClient } from '@spire-ts/testing';
 import { createApp } from '../src/generated/app.gen.js';
 
 describe('${appName}', () => {

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: 'Optional npm scope rewrite before publish (e.g. @spirejs). Leave blank to publish workspace package names as-is.'
+        description: 'Optional npm scope rewrite before publish (e.g. @spire-ts). Leave blank to publish workspace package names as-is.'
         required: false
         default: ''
       dry_run:
@@ -72,7 +72,7 @@ jobs:
               const p = path.join(pkgsDir, dir, "package.json");
               if (!fs.existsSync(p)) continue;
               let raw = fs.readFileSync(p, "utf8");
-              raw = raw.replaceAll("@spirejs/", scope + "/");
+              raw = raw.replaceAll("@spire-ts/", scope + "/");
               fs.writeFileSync(p, raw);
             }
           '

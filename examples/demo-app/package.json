@@ -1,22 +1,22 @@
 {
-  "name": "@spirejs/demo-app",
+  "name": "@spire-ts/demo-app",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@spirejs/auth": "*",
-    "@spirejs/config": "*",
-    "@spirejs/core": "*",
-    "@spirejs/data": "*",
-    "@spirejs/http": "*",
-    "@spirejs/polyglot": "*",
-    "@spirejs/queues": "*",
-    "@spirejs/storage": "*",
-    "@spirejs/ws": "*"
+    "@spire-ts/auth": "*",
+    "@spire-ts/config": "*",
+    "@spire-ts/core": "*",
+    "@spire-ts/data": "*",
+    "@spire-ts/http": "*",
+    "@spire-ts/polyglot": "*",
+    "@spire-ts/queues": "*",
+    "@spire-ts/storage": "*",
+    "@spire-ts/ws": "*"
   },
   "devDependencies": {
-    "@spirejs/compiler": "*",
-    "@spirejs/testing": "*"
+    "@spire-ts/compiler": "*",
+    "@spire-ts/testing": "*"
   },
   "scripts": {
     "build:wasm": "cargo build --manifest-path native/pricing-engine/Cargo.toml --target wasm32-unknown-unknown --release && cp native/pricing-engine/target/wasm32-unknown-unknown/release/pricing_engine.wasm native/pricing_engine.wasm",

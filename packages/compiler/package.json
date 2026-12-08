@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/compiler",
+  "name": "@spire-ts/compiler",
   "version": "0.3.0",
   "type": "module",
   "main": "./dist/index.js",

@@ -9,15 +9,15 @@ body:
       label: Affected Area
       options:
         - spire-go (Go AOT compiler)
-        - "@spirejs/core"
-        - "@spirejs/http"
-        - "@spirejs/auth"
-        - "@spirejs/data"
-        - "@spirejs/storage"
-        - "@spirejs/queues"
-        - "@spirejs/ws"
-        - "@spirejs/polyglot"
-        - "@spirejs/testing / @spirejs/adapter-tests"
+        - "@spire-ts/core"
+        - "@spire-ts/http"
+        - "@spire-ts/auth"
+        - "@spire-ts/data"
+        - "@spire-ts/storage"
+        - "@spire-ts/queues"
+        - "@spire-ts/ws"
+        - "@spire-ts/polyglot"
+        - "@spire-ts/testing / @spire-ts/adapter-tests"
         - create-spirejs CLI
     validations:
       required: true

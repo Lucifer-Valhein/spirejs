@@ -1,5 +1,5 @@
-import { SubscribeMessage, WebSocketGateway } from '@spirejs/core';
-import { RealtimeHub, type SocketClient } from '@spirejs/ws';
+import { SubscribeMessage, WebSocketGateway } from '@spire-ts/core';
+import { RealtimeHub, type SocketClient } from '@spire-ts/ws';
 
 @WebSocketGateway({ namespace: '/orders' })
 export class OrdersGateway {

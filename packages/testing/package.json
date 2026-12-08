@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/testing",
+  "name": "@spire-ts/testing",
   "version": "0.3.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -11,8 +11,8 @@
     }
   },
   "dependencies": {
-    "@spirejs/core": "*",
-    "@spirejs/http": "*"
+    "@spire-ts/core": "^0.3.0",
+    "@spire-ts/http": "^0.3.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json"

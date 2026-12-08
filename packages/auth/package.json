@@ -1,5 +1,5 @@
 {
-  "name": "@spirejs/auth",
+  "name": "@spire-ts/auth",
   "version": "0.3.0",
   "license": "MIT",
   "description": "Zero-dependency JWT (HS256), scrypt password hashing, and pluggable auth adapter contracts for SpireJS.",
@@ -16,7 +16,7 @@
     }
   },
   "dependencies": {
-    "@spirejs/core": "*"
+    "@spire-ts/core": "^0.3.0"
   },
   "publishConfig": {
     "access": "public"

@@ -37,5 +37,5 @@ body:
     attributes:
       label: Conformance Checklist
       options:
-        - label: Verified with `@spirejs/adapter-tests` conformance suite (if already implemented).
+        - label: Verified with `@spire-ts/adapter-tests` conformance suite (if already implemented).
         - label: I would like to list this adapter in `ECOSYSTEM.md`.

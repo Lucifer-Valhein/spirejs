@@ -6,10 +6,10 @@ import {
   type ExecutionContext,
   type RateLimiterAdapter,
   type TransactionManager,
-} from '@spirejs/core';
-import { createAuthGuard, type AuthAdapter } from '@spirejs/auth';
-import type { StorageAdapter } from '@spirejs/storage';
-import type { QueueDriver } from '@spirejs/queues';
+} from '@spire-ts/core';
+import { createAuthGuard, type AuthAdapter } from '@spire-ts/auth';
+import type { StorageAdapter } from '@spire-ts/storage';
+import type { QueueDriver } from '@spire-ts/queues';
 
 export interface ConformanceReport {
   suite: string;
