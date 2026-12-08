@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug in Aether's Go AOT compiler, runtime packages, or adapters.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - aether-go (Go AOT compiler)
+        - "@aether/core"
+        - "@aether/http"
+        - "@aether/auth"
+        - "@aether/data"
+        - "@aether/storage"
+        - "@aether/queues"
+        - "@aether/ws"
+        - "@aether/polyglot"
+        - "@aether/testing / @aether/adapter-tests"
+        - create-aether CLI
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Paste a short TypeScript snippet, compiler command, or repo link.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g. Linux x64, Node 22.x / Bun 1.4.x, TypeScript 7.0.2, Aether v0.2.0"
+    validations:
+      required: true

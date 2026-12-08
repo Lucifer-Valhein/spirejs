@@ -67,3 +67,18 @@ For any SDK that doesn't even need an adapter interface (e.g., `Stripe`, `Shopif
 ```
 
 `aether-go` keeps strict compile-time dependency checking intact and adds strongly typed `providers: { RedisClient: unknown; Stripe: unknown }` to `createApp(...)`.
+
+---
+
+## Testing & Publishing Community Adapters
+
+Use `@aether/adapter-tests` to verify any custom adapter against Aether's official v1 contract before publishing it to npm:
+
+```ts
+import { runCacheAdapterConformance } from '@aether/adapter-tests';
+import { MyCustomCache } from './index.js';
+
+await runCacheAdapterConformance(() => new MyCustomCache());
+```
+
+Once verified, open a PR to add your package to the open community directory in [`ECOSYSTEM.md`](../ECOSYSTEM.md) — no core-team merge is needed to ship an Aether adapter.

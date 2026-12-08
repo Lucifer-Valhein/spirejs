@@ -1,0 +1,46 @@
+{
+  "name": "@aether/adapter-tests",
+  "version": "0.2.0",
+  "description": "Zero-dependency conformance test kit for verifying community & official Aether adapters (Cache, Storage, Auth, Queue, Transactions, Rate Limiting).",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "dependencies": {
+    "@aether/auth": "*",
+    "@aether/core": "*",
+    "@aether/queues": "*",
+    "@aether/storage": "*"
+  },
+  "devDependencies": {
+    "@aether/data": "*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/builtin-adapters.test.js"
+  },
+  "keywords": [
+    "aether",
+    "adapter",
+    "conformance",
+    "testing",
+    "typescript"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist/src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "directory": "packages/adapter-tests"
+  }
+}

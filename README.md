@@ -129,6 +129,7 @@ bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 | `@aether/ws` | `@WebSocketGateway` / `@SubscribeMessage` + `RealtimeHub` + `attachSocketIo` bridge |
 | `@aether/polyglot` | Zero-dependency WebAssembly service loader for Rust / Go / Zig modules |
 | `@aether/testing` | Zero-socket in-process `createTestClient(app)` harness |
+| `@aether/adapter-tests` | Zero-dependency conformance test kit for verifying community & official adapters |
 | `create-aether` | Zero-dependency project scaffolder CLI |
 
 ---
@@ -137,6 +138,9 @@ bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 
 * [Architecture Deep Dive](docs/ARCHITECTURE.md)
 * [Adapter Authoring Guide](docs/ADAPTERS.md)
+* [Adapter Ecosystem & Community Registry](ECOSYSTEM.md)
+* [Roadmap](ROADMAP.md)
+* [Changelog](CHANGELOG.md)
 * [Benchmarks](benchmarks/README.md)
 * [Contributing Guide](CONTRIBUTING.md)
 * [Security Policy](SECURITY.md)

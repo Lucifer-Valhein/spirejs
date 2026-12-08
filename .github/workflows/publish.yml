@@ -1,0 +1,94 @@
+name: Publish Packages to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Optional npm scope rewrite before publish (e.g. @aether-ts). Leave blank to publish workspace package names as-is.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Run npm publish --dry-run without uploading to npm'
+        type: boolean
+        default: true
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check NPM_TOKEN secret
+        id: auth
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ] && [ "${{ inputs.dry_run }}" != "true" ]; then
+            echo "NPM_TOKEN secret is not configured; skipping live npm publish."
+            echo "Add NPM_TOKEN in GitHub Settings -> Secrets and variables -> Actions to enable publishing."
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Go
+        if: steps.auth.outputs.should_publish == 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Setup Node.js 22
+        if: steps.auth.outputs.should_publish == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Install & Build Workspaces
+        if: steps.auth.outputs.should_publish == 'true'
+        run: |
+          npm ci || npm install
+          npm run build
+          npm run test:adapters
+
+      - name: Rewrite npm scope (optional)
+        if: steps.auth.outputs.should_publish == 'true' && inputs.scope != ''
+        env:
+          TARGET_SCOPE: ${{ inputs.scope }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const scope = process.env.TARGET_SCOPE.replace(/\/$/, "");
+            const pkgsDir = path.resolve("packages");
+            for (const dir of fs.readdirSync(pkgsDir)) {
+              const p = path.join(pkgsDir, dir, "package.json");
+              if (!fs.existsSync(p)) continue;
+              let raw = fs.readFileSync(p, "utf8");
+              raw = raw.replaceAll("@aether/", scope + "/");
+              fs.writeFileSync(p, raw);
+            }
+          '
+
+      - name: Publish public packages with npm provenance
+        if: steps.auth.outputs.should_publish == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          FLAGS="--access public"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          else
+            FLAGS="$FLAGS --provenance"
+          fi
+          for pkg in core config auth data http polyglot queues storage ws testing adapter-tests compiler; do
+            echo "Publishing packages/$pkg ..."
+            npm publish --workspace="packages/$pkg" $FLAGS
+          done

@@ -1,0 +1,41 @@
+name: Ecosystem Adapter Proposal
+description: Propose or list a community adapter (ORM, Auth, Storage, Queue, Cache, Telemetry).
+title: "[Adapter]: "
+labels: ["adapter", "help wanted"]
+body:
+  - type: dropdown
+    id: contract
+    attributes:
+      label: Aether Adapter Contract
+      options:
+        - TransactionManager (Database / ORM)
+        - CacheAdapter (Cache)
+        - RateLimiterAdapter (Rate Limiter)
+        - AuthAdapter (Authentication)
+        - StorageAdapter (File / Object Storage)
+        - QueueDriver (Queues / Workers)
+        - Telemetry (http.onRequestComplete)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target Library or Service
+      placeholder: "e.g. TypeORM, Clerk, Upstash Redis, Cloudflare R2, OpenTelemetry"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Implementation Notes / Repo Link
+      description: Share your npm package / repo link if already built, or describe how you'd like it implemented.
+    validations:
+      required: true
+  - type: checkboxes
+    id: conformance
+    attributes:
+      label: Conformance Checklist
+      options:
+        - label: Verified with `@aether/adapter-tests` conformance suite (if already implemented).
+        - label: I would like to list this adapter in `ECOSYSTEM.md`.

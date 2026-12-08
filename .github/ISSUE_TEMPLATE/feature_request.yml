@@ -1,0 +1,25 @@
+name: Feature Request / RFC
+description: Propose a new compiler capability, runtime API, or architectural improvement.
+title: "[RFC]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What pain point or use case does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired API, decorator, or AOT codegen behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: core_vs_adapter
+    attributes:
+      label: Scope Check
+      options:
+        - label: This belongs in Aether core/compiler (not a standalone third-party adapter).
