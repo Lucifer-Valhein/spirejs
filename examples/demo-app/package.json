@@ -1,0 +1,29 @@
+{
+  "name": "@aether/demo-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aether/auth": "*",
+    "@aether/config": "*",
+    "@aether/core": "*",
+    "@aether/data": "*",
+    "@aether/http": "*",
+    "@aether/polyglot": "*",
+    "@aether/queues": "*",
+    "@aether/storage": "*",
+    "@aether/ws": "*"
+  },
+  "devDependencies": {
+    "@aether/compiler": "*",
+    "@aether/testing": "*"
+  },
+  "scripts": {
+    "build:wasm": "cargo build --manifest-path native/pricing-engine/Cargo.toml --target wasm32-unknown-unknown --release && cp native/pricing-engine/target/wasm32-unknown-unknown/release/pricing_engine.wasm native/pricing_engine.wasm",
+    "generate": "../../packages/compiler-go/bin/aether-go generate --project tsconfig.json --out src/generated",
+    "generate:js": "node ../../packages/compiler/dist/cli.js generate --project tsconfig.json --out src/generated",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/main.js",
+    "test": "node --test dist/test/e2e.test.js"
+  }
+}

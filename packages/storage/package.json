@@ -1,0 +1,29 @@
+{
+  "name": "@aether/storage",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Pluggable file & object storage adapter contracts (Local Disk + S3/R2/MinIO) for Aether.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "directory": "packages/storage"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

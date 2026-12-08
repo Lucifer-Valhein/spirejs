@@ -1,0 +1,33 @@
+{
+  "name": "create-aether",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Scaffold a new Aether TypeScript 7 + Bun/Node AOT backend application in seconds.",
+  "type": "module",
+  "bin": {
+    "create-aether": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "aether",
+    "typescript",
+    "bun",
+    "nodejs",
+    "framework",
+    "aot",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "directory": "packages/create-aether"
+  }
+}

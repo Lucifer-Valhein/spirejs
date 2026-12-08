@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+target/
+*.db
+*.db-shm
+*.db-wal
+examples/demo-app/src/generated/
+packages/compiler-go/bin/
+dist-binaries/
+benchmarks/loadgen

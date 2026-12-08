@@ -1,0 +1,357 @@
+import { dirname, relative } from 'node:path';
+import type { AnalysisResult, ComponentMeta, RouteMeta, RouteParamMeta } from './analyzer.js';
+
+function toVarName(className: string): string {
+  return className.charAt(0).toLowerCase() + className.slice(1);
+}
+
+function toImportPath(fromDir: string, targetFilePath: string): string {
+  let rel = relative(fromDir, targetFilePath).replace(/\\/g, '/');
+  if (!rel.startsWith('.')) rel = './' + rel;
+  return rel.replace(/\.ts$/, '.js');
+}
+
+function buildOpenApiSpec(analysis: AnalysisResult): Record<string, unknown> {
+  const paths: Record<string, Record<string, unknown>> = {};
+
+  for (const comp of analysis.orderedComponents) {
+    if (comp.kind !== 'controller') continue;
+    for (const route of comp.routes) {
+      const openApiPath = route.path.replace(/:([A-Za-z0-9_]+)/g, '{$1}');
+      paths[openApiPath] ??= {};
+
+      const parameters: unknown[] = [];
+      let requestBody: Record<string, unknown> | undefined;
+
+      for (const param of route.params) {
+        if (param.openApiParams) {
+          parameters.push(...param.openApiParams);
+        }
+        if (param.source === 'body' && param.artifacts) {
+          requestBody = {
+            required: true,
+            content: {
+              'application/json': {
+                schema: param.artifacts.openApiSchema,
+              },
+            },
+          };
+        }
+      }
+
+      const successCode = route.method === 'POST' ? '201' : '200';
+      paths[openApiPath]![route.method.toLowerCase()] = {
+        operationId: `${comp.className}_${route.actionName}`,
+        tags: [comp.className.replace(/Controller$/, '')],
+        ...(parameters.length > 0 ? { parameters } : {}),
+        ...(requestBody ? { requestBody } : {}),
+        responses: {
+          [successCode]: {
+            description: 'Success',
+            content: {
+              'application/json': {
+                schema: route.responseSchema,
+              },
+            },
+          },
+          '400': { description: 'Validation error' },
+        },
+      };
+    }
+  }
+
+  return {
+    openapi: '3.1.0',
+    info: {
+      title: 'Aether Generated API',
+      version: '0.1.0',
+    },
+    paths,
+  };
+}
+
+function emitCoercionSnippet(
+  rawExpr: string,
+  targetVar: string,
+  coercions: NonNullable<RouteParamMeta['coercions']>,
+): string {
+  const lines = [`const ${targetVar}: Record<string, unknown> = { ...${rawExpr} };`];
+  for (const c of coercions) {
+    const key = JSON.stringify(c.prop);
+    if (c.kind === 'number') {
+      lines.push(
+        `if (${targetVar}[${key}] !== undefined && ${targetVar}[${key}] !== '') {`,
+        `  const parsed = Number(${targetVar}[${key}]);`,
+        `  ${targetVar}[${key}] = Number.isNaN(parsed) ? ${targetVar}[${key}] : parsed;`,
+        `}`,
+      );
+    } else if (c.kind === 'boolean') {
+      lines.push(
+        `if (${targetVar}[${key}] === 'true') ${targetVar}[${key}] = true;`,
+        `else if (${targetVar}[${key}] === 'false') ${targetVar}[${key}] = false;`,
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
+function emitValidatorFn(fnName: string, paramVar: string, statements: string): string {
+  return [
+    `function ${fnName}(${paramVar}: unknown): void {`,
+    `  const issues: ValidationIssue[] = [];`,
+    statements
+      .split('\n')
+      .map((l) => (l ? '  ' + l : l))
+      .join('\n'),
+    `  if (issues.length > 0) throw new ValidationError(issues);`,
+    `}`,
+  ].join('\n');
+}
+
+function emitAopWrapping(comp: ComponentMeta, varName: string): string[] {
+  const lines: string[] = [];
+  for (const m of comp.aopMethods) {
+    const origVar = `__orig_${varName}_${m.methodName}`;
+    lines.push(
+      `  const ${origVar} = ${varName}.${m.methodName}.bind(${varName}) as (...args: unknown[]) => unknown;`,
+    );
+
+    let callExpr = `${origVar}(...args)`;
+
+    // Apply inner-to-outer: Transactional closest to DB, RateLimit outside Transactional
+    const hasTx = m.aspects.some((a) => a.kind === 'transactional');
+    const rateAspect = m.aspects.find((a) => a.kind === 'rateLimit');
+
+    if (hasTx) {
+      callExpr = `invokeTransactional(txManager, () => Promise.resolve(${callExpr}))`;
+    }
+    if (rateAspect && rateAspect.options) {
+      const optsJson = JSON.stringify(rateAspect.options);
+      callExpr = `invokeRateLimited(${optsJson}, () => Promise.resolve(${callExpr}))`;
+    }
+
+    lines.push(
+      `  (${varName} as unknown as Record<string, unknown>)[${JSON.stringify(m.methodName)}] = (...args: unknown[]) => ${callExpr};`,
+    );
+  }
+  return lines;
+}
+
+export interface EmittedFiles {
+  appGenTs: string;
+  openApiJson: string;
+}
+
+export function emitApplicationCode(analysis: AnalysisResult, outFilePath: string): EmittedFiles {
+  const outDir = dirname(outFilePath);
+  const openApiSpec = buildOpenApiSpec(analysis);
+
+  const lines: string[] = [
+    `// ============================================================================`,
+    `// AUTO-GENERATED BY @aether/compiler — DO NOT EDIT MANUALLY`,
+    `// Zero reflect-metadata. Static AOT DI graph, validators, AOP & OpenAPI.`,
+    `// ============================================================================`,
+    ``,
+  ];
+
+  // Core imports
+  const coreImports = ['AetherContainer', 'ValidationError', 'type ValidationIssue'];
+  if (analysis.usesTransactional) {
+    coreImports.push('invokeTransactional', 'type TransactionManager');
+  }
+  if (analysis.usesRateLimit) {
+    coreImports.push('invokeRateLimited');
+  }
+  lines.push(`import { ${coreImports.join(', ')} } from '@aether/core';`);
+  lines.push(`import { createAetherApp, type AetherApp, type RouteDefinition } from '@aether/http';`);
+
+  if (analysis.usesNative) {
+    lines.push(`import { loadWasmService } from '@aether/polyglot';`);
+    lines.push(`import { resolve } from 'node:path';`);
+    lines.push(`import { fileURLToPath } from 'node:url';`);
+  }
+
+  // Component class imports
+  for (const comp of analysis.orderedComponents) {
+    const importPath = toImportPath(outDir, comp.filePath);
+    if (comp.kind === 'native') {
+      lines.push(`import type { ${comp.className} } from ${JSON.stringify(importPath)};`);
+    } else {
+      lines.push(`import { ${comp.className} } from ${JSON.stringify(importPath)};`);
+    }
+  }
+
+  lines.push(``);
+
+  // Validators generated from plain TypeScript interfaces
+  const validatorBlocks: string[] = [];
+  const routeEntries: string[] = [];
+
+  for (const comp of analysis.orderedComponents) {
+    if (comp.kind !== 'controller') continue;
+    const ctrlVar = toVarName(comp.className);
+
+    for (const route of comp.routes) {
+      const handlerBody: string[] = [];
+      const callArgs: string[] = [];
+
+      for (let i = 0; i < route.params.length; i++) {
+        const p = route.params[i]!;
+        const valFnName = `validate_${comp.className}_${route.actionName}_${p.source}_${i}`;
+
+        if (p.source === 'body') {
+          if (p.artifacts) {
+            validatorBlocks.push(emitValidatorFn(valFnName, 'rawBody', p.artifacts.validatorStatements));
+          }
+          handlerBody.push(`        const rawBody = await ctx.readBody();`);
+          if (p.artifacts) handlerBody.push(`        ${valFnName}(rawBody);`);
+          callArgs.push(`rawBody as never`);
+        } else if (p.source === 'params') {
+          if (p.artifacts) {
+            validatorBlocks.push(emitValidatorFn(valFnName, 'coercedParams', p.artifacts.validatorStatements));
+          }
+          const coerce = emitCoercionSnippet('ctx.params', 'coercedParams', p.coercions ?? []);
+          for (const cl of coerce.split('\n')) handlerBody.push(`        ${cl}`);
+          if (p.artifacts) handlerBody.push(`        ${valFnName}(coercedParams);`);
+          callArgs.push(`coercedParams as never`);
+        } else if (p.source === 'query') {
+          if (p.artifacts) {
+            validatorBlocks.push(emitValidatorFn(valFnName, 'coercedQuery', p.artifacts.validatorStatements));
+          }
+          const coerce = emitCoercionSnippet('ctx.query', 'coercedQuery', p.coercions ?? []);
+          for (const cl of coerce.split('\n')) handlerBody.push(`        ${cl}`);
+          if (p.artifacts) handlerBody.push(`        ${valFnName}(coercedQuery);`);
+          callArgs.push(`coercedQuery as never`);
+        } else if (p.source === 'headers') {
+          callArgs.push(`ctx.headers as never`);
+        } else if (p.source === 'request') {
+          callArgs.push(`ctx.request`);
+        }
+      }
+
+      handlerBody.push(`        return ${ctrlVar}.${route.actionName}(${callArgs.join(', ')});`);
+
+      routeEntries.push(
+        [
+          `    {`,
+          `      method: ${JSON.stringify(route.method)},`,
+          `      path: ${JSON.stringify(route.path)},`,
+          `      controller: ${JSON.stringify(comp.className)},`,
+          `      action: ${JSON.stringify(route.actionName)},`,
+          `      async handler(ctx) {`,
+          ...handlerBody,
+          `      },`,
+          `    },`,
+        ].join('\n'),
+      );
+    }
+  }
+
+  if (validatorBlocks.length > 0) {
+    lines.push(...validatorBlocks.map((b) => b + '\n'));
+  }
+
+  lines.push(`export const OPENAPI_SPEC = ${JSON.stringify(openApiSpec, null, 2)} as const;`);
+  lines.push(``);
+
+  // CreateAppOptions interface
+  const needsTxOption =
+    analysis.usesTransactional ||
+    analysis.externalTokens.has('TransactionManager') ||
+    analysis.externalTokens.has('SqliteTransactionManager');
+
+  lines.push(`export interface CreateAppOptions {`);
+  if (needsTxOption) {
+    lines.push(`  txManager: TransactionManager;`);
+  }
+  if (analysis.usesNative) {
+    lines.push(`  projectRoot?: string;`);
+  }
+  lines.push(`}`);
+  lines.push(``);
+
+  const paramSig = needsTxOption ? `options: CreateAppOptions` : `options: CreateAppOptions = {}`;
+  lines.push(`export function createApp(${paramSig}): AetherApp {`);
+  lines.push(`  const container = new AetherContainer();`);
+
+  if (needsTxOption) {
+    lines.push(`  const { txManager } = options;`);
+    lines.push(
+      `  container.register(['TransactionManager', 'SqliteTransactionManager'], txManager);`,
+    );
+  }
+
+  if (analysis.usesNative) {
+    const relToRoot = relative(outDir, analysis.projectRoot).replace(/\\/g, '/');
+    lines.push(
+      `  const baseDir = options.projectRoot ?? resolve(fileURLToPath(new URL('.', import.meta.url)), ${JSON.stringify(relToRoot)});`,
+    );
+  }
+
+  lines.push(``);
+  lines.push(`  // Topologically sorted AOT instantiation (0 runtime reflection)`);
+
+  for (const comp of analysis.orderedComponents) {
+    const varName = toVarName(comp.className);
+    const tokensJson = JSON.stringify(comp.provides);
+
+    if (comp.kind === 'native') {
+      lines.push(
+        `  const ${varName} = container.register(${tokensJson}, loadWasmService<${comp.className}>(${JSON.stringify(comp.wasmPath)}, baseDir));`,
+      );
+    } else {
+      const argExprs = comp.dependsOn.map((depToken) => {
+        const depComp = analysis.providerMap.get(depToken);
+        if (depComp) return toVarName(depComp.className);
+        if (depToken === 'TransactionManager' || depToken === 'SqliteTransactionManager') {
+          return `txManager as never`;
+        }
+        return `container.get(${JSON.stringify(depToken)})`;
+      });
+      lines.push(
+        `  const ${varName} = container.register(${tokensJson}, new ${comp.className}(${argExprs.join(', ')}));`,
+      );
+    }
+
+    if (comp.aopMethods.length > 0) {
+      lines.push(...emitAopWrapping(comp, varName));
+    }
+  }
+
+  // Static DI graph for /actuator/graph
+  const graphNodes = analysis.orderedComponents.map((c) => ({
+    id: c.id,
+    kind: c.kind,
+    provides: c.provides,
+    dependsOn: c.dependsOn,
+    file: c.relativePath,
+    ...(c.aopMethods.length > 0
+      ? {
+          aop: c.aopMethods.map((m) => ({
+            method: m.methodName,
+            aspects: m.aspects.map((a) => a.kind),
+          })),
+        }
+      : {}),
+  }));
+
+  lines.push(``);
+  lines.push(`  container.setGraph({`);
+  lines.push(`    framework: 'aether',`);
+  lines.push(`    version: '0.1.0',`);
+  lines.push(`    nodes: ${JSON.stringify(graphNodes, null, 4).replace(/\n/g, '\n    ')},`);
+  lines.push(`  });`);
+  lines.push(``);
+  lines.push(`  const routes: RouteDefinition[] = [`);
+  lines.push(...routeEntries);
+  lines.push(`  ];`);
+  lines.push(``);
+  lines.push(`  return createAetherApp({ container, routes, openApiSpec: OPENAPI_SPEC });`);
+  lines.push(`}`);
+  lines.push(``);
+
+  return {
+    appGenTs: lines.join('\n'),
+    openApiJson: JSON.stringify(openApiSpec, null, 2) + '\n',
+  };
+}
