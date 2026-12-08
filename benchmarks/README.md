@@ -13,7 +13,7 @@ bun --no-env-file run ../examples/demo-app/dist/src/main.js &
 
 ## Reference Results (Linux x86_64, Node 22.23.3 & Bun 1.4.5, 10,000 reqs @ 50 concurrency)
 
-| Metric | Aether (Bun 1.4.5) | Aether (Node 22) | NestJS 11 (Express + ValidationPipe) |
+| Metric | SpireJS (Bun 1.4.5) | SpireJS (Node 22) | NestJS 11 (Express + ValidationPipe) |
 | :--- | :--- | :--- | :--- |
 | **Cold Startup** | **30.1 ms** | 135.0 ms | 833.5 ms |
 | **Idle Memory (RSS)** | **41.8 MB** | 60.7 MB | 85.7 MB |

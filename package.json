@@ -1,23 +1,23 @@
 {
-  "name": "aether-monorepo",
+  "name": "spirejs-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Aether — Compile-time AOT, zero-reflection, polyglot enterprise framework for TypeScript on Node.js & Bun.",
+  "description": "SpireJS — Compile-time AOT, zero-reflection, polyglot enterprise framework for TypeScript on Node.js & Bun.",
   "type": "module",
   "workspaces": [
     "packages/*",
     "examples/*"
   ],
   "scripts": {
-    "build:go": "cd packages/compiler-go && go build -o bin/aether-go .",
+    "build:go": "cd packages/compiler-go && go build -o bin/spire-go .",
     "build:binaries": "./scripts/build-binaries.sh",
     "test:go": "cd packages/compiler-go && go test -v ./...",
-    "build": "npm run build:go && npm run build --workspace=@aether/core && npm run build --workspace=@aether/config && npm run build --workspace=@aether/auth && npm run build --workspace=@aether/data && npm run build --workspace=@aether/http && npm run build --workspace=@aether/polyglot && npm run build --workspace=@aether/queues && npm run build --workspace=@aether/storage && npm run build --workspace=@aether/ws && npm run build --workspace=@aether/testing && npm run build --workspace=@aether/adapter-tests && npm run build --workspace=create-aether && npm run build --workspace=@aether/compiler",
-    "test:adapters": "npm run test --workspace=@aether/adapter-tests",
-    "demo:generate": "npm run generate --workspace=@aether/demo-app",
-    "demo:generate:js": "npm run generate:js --workspace=@aether/demo-app",
-    "demo:build": "npm run build --workspace=@aether/demo-app",
-    "demo:test": "npm run test --workspace=@aether/demo-app",
+    "build": "npm run build:go && npm run build --workspace=@spirejs/core && npm run build --workspace=@spirejs/config && npm run build --workspace=@spirejs/auth && npm run build --workspace=@spirejs/data && npm run build --workspace=@spirejs/http && npm run build --workspace=@spirejs/polyglot && npm run build --workspace=@spirejs/queues && npm run build --workspace=@spirejs/storage && npm run build --workspace=@spirejs/ws && npm run build --workspace=@spirejs/testing && npm run build --workspace=@spirejs/adapter-tests && npm run build --workspace=create-spirejs && npm run build --workspace=@spirejs/compiler",
+    "test:adapters": "npm run test --workspace=@spirejs/adapter-tests",
+    "demo:generate": "npm run generate --workspace=@spirejs/demo-app",
+    "demo:generate:js": "npm run generate:js --workspace=@spirejs/demo-app",
+    "demo:build": "npm run build --workspace=@spirejs/demo-app",
+    "demo:test": "npm run test --workspace=@spirejs/demo-app",
     "test": "npm run test:go && npm run build && npm run test:adapters && npm run demo:generate && npm run demo:build && npm run demo:test"
   },
   "devDependencies": {

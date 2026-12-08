@@ -1,5 +1,5 @@
-import { Guard, UnauthorizedError, type CanActivate, type ExecutionContext } from '@aether/core';
-import { ConfigService } from '@aether/config';
+import { Guard, UnauthorizedError, type CanActivate, type ExecutionContext } from '@spirejs/core';
+import { ConfigService } from '@spirejs/config';
 
 @Guard()
 export class ApiKeyGuard implements CanActivate {

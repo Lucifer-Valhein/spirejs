@@ -1,11 +1,11 @@
 /**
- * Dual-compatible compile-time marker decorators used by @aether/compiler-go.
+ * Dual-compatible compile-time marker decorators used by @spirejs/compiler-go.
  *
  * Works seamlessly under BOTH:
  * - Modern TC39 Stage 3 decorators (`experimentalDecorators: false`, default in TS 5/7)
  * - Legacy experimental decorators (`experimentalDecorators: true`, e.g. when coexisting with sequelize-typescript)
  *
- * ZERO reflect-metadata required by Aether itself.
+ * ZERO reflect-metadata required by SpireJS itself.
  */
 
 export interface ServiceOptions {

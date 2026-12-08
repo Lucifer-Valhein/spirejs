@@ -93,7 +93,7 @@ export class AuthGuard implements CanActivate {
 }
 
 @Interceptor()
-export class TraceInterceptor implements AetherInterceptor {
+export class TraceInterceptor implements SpireInterceptor {
   async intercept(ctx: any, next: any) { return next(); }
 }
 
@@ -127,7 +127,7 @@ export class HookController {
 			t.Errorf("app.gen.ts missing expected snippet %q", mustContain)
 		}
 	}
-	if !strings.Contains(clientTS, "createAetherClient") || !strings.Contains(clientTS, "receive(") {
+	if !strings.Contains(clientTS, "createSpireClient") || !strings.Contains(clientTS, "receive(") {
 		t.Errorf("client.gen.ts did not emit expected typed RPC method")
 	}
 }
@@ -205,7 +205,7 @@ export class ItemController {
 
 func TestMetaJSDocConstraintsAndExternalProviders(t *testing.T) {
 	dir := writeTempProject(t, map[string]string{
-		"aether.json": `{"externalProviders": ["Sequelize", "RedisClient"]}`,
+		"spire.json": `{"externalProviders": ["Sequelize", "RedisClient"]}`,
 		"src/brand.ts": `
 export interface CreateBrandInput {
   /** @minLength 2 @maxLength 50 */
@@ -223,7 +223,7 @@ export class BrandService {
   constructor(
     private readonly db: Sequelize,
     private readonly redis: RedisClient,
-    private readonly logger: AetherLogger,
+    private readonly logger: SpireLogger,
   ) {}
 }
 
@@ -255,7 +255,7 @@ export class BrandController {
 		"providers: { RedisClient: unknown; Sequelize: unknown }",
 		`container.register(["Sequelize"], options.providers.Sequelize)`,
 		`container.register(["RedisClient"], options.providers.RedisClient)`,
-		"new AetherLogger('App')",
+		"new SpireLogger('App')",
 		"statusCode: 200,",
 		`"agentType":"store-admin"`,
 		`"permissions":["brands.write"]`,

@@ -11,12 +11,12 @@ function writeTree(root: string, files: Record<string, string>): void {
 }
 
 function main(): void {
-  const targetArg = process.argv[2] ?? 'my-aether-app';
+  const targetArg = process.argv[2] ?? 'my-spire-app';
   const targetDir = resolve(process.cwd(), targetArg);
   const appName = basename(targetDir);
 
   if (existsSync(targetDir)) {
-    console.error(`[create-aether] Directory "${targetDir}" already exists. Choose a new name.`);
+    console.error(`[create-spirejs] Directory "${targetDir}" already exists. Choose a new name.`);
     process.exit(1);
   }
 
@@ -28,20 +28,20 @@ function main(): void {
         private: true,
         type: 'module',
         scripts: {
-          generate: 'aether-go generate --project tsconfig.json --out src/generated',
-          dev: 'aether-go dev --project tsconfig.json --out src/generated',
+          generate: 'spire-go generate --project tsconfig.json --out src/generated',
+          dev: 'spire-go dev --project tsconfig.json --out src/generated',
           build: 'npm run generate && tsc -p tsconfig.json',
           start: 'node dist/src/main.js',
           'start:bun': 'bun --no-env-file run dist/src/main.js',
           test: 'npm run build && node --test dist/test/app.test.js',
         },
         dependencies: {
-          '@aether/config': '^0.2.0',
-          '@aether/core': '^0.2.0',
-          '@aether/http': '^0.2.0',
+          '@spirejs/config': '^0.2.0',
+          '@spirejs/core': '^0.2.0',
+          '@spirejs/http': '^0.2.0',
         },
         devDependencies: {
-          '@aether/testing': '^0.2.0',
+          '@spirejs/testing': '^0.2.0',
           '@types/node': '^22.10.0',
           typescript: '^7.0.2',
         },
@@ -73,7 +73,7 @@ function main(): void {
       2,
     ) + '\n',
 
-    'aether.json': JSON.stringify({ externalProviders: [] }, null, 2) + '\n',
+    'spire.json': JSON.stringify({ externalProviders: [] }, null, 2) + '\n',
 
     '.gitignore': 'node_modules/\ndist/\nsrc/generated/\n.env\n',
 
@@ -93,22 +93,22 @@ export interface IGreetingService {
 }
 `,
 
-    'src/greeting.service.ts': `import { Service } from '@aether/core';
+    'src/greeting.service.ts': `import { Service } from '@spirejs/core';
 import type { CreateGreetingInput, GreetingResponse, IGreetingService } from './contracts.js';
 
 @Service()
 export class GreetingService implements IGreetingService {
   greet(input: CreateGreetingInput): GreetingResponse {
     return {
-      message: \`Hello, \${input.name.trim()}! Welcome to Aether.\`,
+      message: \`Hello, \${input.name.trim()}! Welcome to SpireJS.\`,
       role: input.role ?? 'member',
     };
   }
 }
 `,
 
-    'src/greeting.controller.ts': `import { Controller, Get, Post } from '@aether/core';
-import type { Body, Query } from '@aether/http';
+    'src/greeting.controller.ts': `import { Controller, Get, Post } from '@spirejs/core';
+import type { Body, Query } from '@spirejs/http';
 import type { CreateGreetingInput, GreetingResponse, IGreetingService } from './contracts.js';
 
 @Controller('/greetings')
@@ -127,14 +127,14 @@ export class GreetingController {
 }
 `,
 
-    'src/main.ts': `import { ConfigService } from '@aether/config';
-import { AetherLogger } from '@aether/core';
-import { enableGracefulShutdown, startServer } from '@aether/http';
+    'src/main.ts': `import { ConfigService } from '@spirejs/config';
+import { SpireLogger } from '@spirejs/core';
+import { enableGracefulShutdown, startServer } from '@spirejs/http';
 import { createApp } from './generated/app.gen.js';
 
 async function bootstrap() {
   const config = new ConfigService();
-  const logger = new AetherLogger('${appName}');
+  const logger = new SpireLogger('${appName}');
   const app = createApp({
     http: {
       globalPrefix: { prefix: 'v1' },
@@ -158,7 +158,7 @@ bootstrap().catch((err) => {
 
     'test/app.test.ts': `import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { createTestClient } from '@aether/testing';
+import { createTestClient } from '@spirejs/testing';
 import { createApp } from '../src/generated/app.gen.js';
 
 describe('${appName}', () => {
@@ -169,16 +169,16 @@ describe('${appName}', () => {
     assert.equal(bad.status, 400);
 
     const ok = await client.post<{ message: string }>('/v1/greetings', {
-      body: { name: 'Aether', role: 'admin' },
+      body: { name: 'SpireJS', role: 'admin' },
     });
     assert.equal(ok.status, 201);
-    assert.equal((await ok.json()).message, 'Hello, Aether! Welcome to Aether.');
+    assert.equal((await ok.json()).message, 'Hello, SpireJS! Welcome to SpireJS.');
   });
 });
 `,
   });
 
-  console.log(`\n✨ Created Aether app at ${targetDir}\n`);
+  console.log(`\n✨ Created SpireJS app at ${targetDir}\n`);
   console.log(`Next steps:`);
   console.log(`  cd ${targetArg}`);
   console.log(`  npm install`);

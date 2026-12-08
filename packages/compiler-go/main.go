@@ -47,12 +47,12 @@ func runOnce(projectRoot, outDir string) error {
 
 	elapsedMs := float64(time.Since(started).Microseconds()) / 1000.0
 	fmt.Printf(
-		"[Aether-Go] AOT build succeeded in %.2fms -> %d components (%d native WASM), %d routes.\n",
+		"[Spire-Go] AOT build succeeded in %.2fms -> %d components (%d native WASM), %d routes.\n",
 		elapsedMs, len(analysis.OrderedComponents), nativeCount, routeCount,
 	)
-	fmt.Printf("[Aether-Go] Emitted %s\n", outFilePath)
-	fmt.Printf("[Aether-Go] Emitted %s\n", clientPath)
-	fmt.Printf("[Aether-Go] Emitted %s\n", openAPIPath)
+	fmt.Printf("[Spire-Go] Emitted %s\n", outFilePath)
+	fmt.Printf("[Spire-Go] Emitted %s\n", clientPath)
+	fmt.Printf("[Spire-Go] Emitted %s\n", openAPIPath)
 	return nil
 }
 
@@ -91,7 +91,7 @@ func main() {
 	}
 
 	if cmd != "generate" && cmd != "dev" {
-		fmt.Fprintf(os.Stderr, "Unknown command %q. Usage: aether-go <generate|dev> [--project tsconfig.json] [--out src/generated]\n", cmd)
+		fmt.Fprintf(os.Stderr, "Unknown command %q. Usage: spire-go <generate|dev> [--project tsconfig.json] [--out src/generated]\n", cmd)
 		os.Exit(1)
 	}
 
@@ -126,7 +126,7 @@ func main() {
 	}
 
 	if cmd == "dev" {
-		fmt.Println("[Aether-Go] Watching src/ for changes (Ctrl+C to stop)...")
+		fmt.Println("[Spire-Go] Watching src/ for changes (Ctrl+C to stop)...")
 		prev, _ := snapshotModTimes(projectRoot)
 		ticker := time.NewTicker(250 * time.Millisecond)
 		defer ticker.Stop()

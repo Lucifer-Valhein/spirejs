@@ -19,7 +19,7 @@ jobs:
         with:
           go-version: '1.23'
 
-      - name: Cross-compile aether-go binaries
+      - name: Cross-compile spire-go binaries
         run: ./scripts/build-binaries.sh
 
       - name: Upload GitHub Release assets

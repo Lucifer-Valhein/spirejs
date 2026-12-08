@@ -1,4 +1,4 @@
-import type { AetherApp } from '@aether/http';
+import type { SpireApp } from '@spirejs/http';
 
 export interface TestRequestOptions {
   headers?: Record<string, string>;
@@ -14,12 +14,12 @@ export interface TestResponse<T = unknown> {
 
 /**
  * In-process HTTP test client (like Supertest, but with ZERO TCP sockets).
- * Exercises the entire Aether router, Guards, Interceptors, AOT Validators, AOP, and Filters directly.
+ * Exercises the entire SpireJS router, Guards, Interceptors, AOT Validators, AOP, and Filters directly.
  */
-export class AetherTestClient {
+export class SpireTestClient {
   private initialized = false;
 
-  constructor(private readonly app: AetherApp) {}
+  constructor(private readonly app: SpireApp) {}
 
   async init(): Promise<void> {
     if (!this.initialized) {
@@ -52,7 +52,7 @@ export class AetherTestClient {
       }
     }
 
-    const req = new Request(`http://aether.test${path.startsWith('/') ? path : '/' + path}`, {
+    const req = new Request(`http://spire.test${path.startsWith('/') ? path : '/' + path}`, {
       method,
       headers,
       ...(bodyInit !== undefined ? { body: bodyInit } : {}),
@@ -84,6 +84,6 @@ export class AetherTestClient {
   }
 }
 
-export function createTestClient(app: AetherApp): AetherTestClient {
-  return new AetherTestClient(app);
+export function createTestClient(app: SpireApp): SpireTestClient {
+  return new SpireTestClient(app);
 }

@@ -60,7 +60,7 @@ export interface RedisClientLike {
 export class RedisCacheAdapter implements CacheAdapter {
   constructor(
     private readonly redis: RedisClientLike,
-    private readonly prefix = 'aether:cache:',
+    private readonly prefix = 'spire:cache:',
   ) {}
 
   async get<T = unknown>(key: string): Promise<T | undefined> {

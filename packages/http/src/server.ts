@@ -1,4 +1,4 @@
-import type { AetherApp, ServerHandle } from './types.js';
+import type { SpireApp, ServerHandle } from './types.js';
 import { startNodeServer } from './adapters/node.js';
 import { startBunServer } from './adapters/bun.js';
 
@@ -9,7 +9,7 @@ export interface StartServerOptions {
 }
 
 export async function startServer(
-  app: AetherApp,
+  app: SpireApp,
   options: StartServerOptions = {},
 ): Promise<ServerHandle> {
   const port = options.port ?? 3000;

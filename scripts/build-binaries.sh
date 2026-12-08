@@ -23,7 +23,7 @@ for target in "${TARGETS[@]}"; do
   if [ "$GOOS" = "windows" ]; then
     EXT=".exe"
   fi
-  OUT_NAME="aether-go-${GOOS}-${GOARCH}${EXT}"
+  OUT_NAME="spire-go-${GOOS}-${GOARCH}${EXT}"
   echo "Building $OUT_NAME..."
   CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build -ldflags="-s -w" -o "$OUT_DIR/$OUT_NAME" .
 done

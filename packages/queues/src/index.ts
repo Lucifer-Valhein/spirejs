@@ -45,7 +45,7 @@ export class InMemoryQueueDriver implements QueueDriver {
       this.handlers.get(`${queue}:${jobName}`) ?? this.handlers.get(`${queue}:*`);
 
     if (!handler) {
-      throw new Error(`[Aether Queues] No processor registered for "${queue}:${jobName}"`);
+      throw new Error(`[SpireJS Queues] No processor registered for "${queue}:${jobName}"`);
     }
 
     const execute = async () => {

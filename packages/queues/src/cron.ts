@@ -1,4 +1,4 @@
-import type { LifecycleAware } from '@aether/core';
+import type { LifecycleAware } from '@spirejs/core';
 
 export interface ScheduledCronJob {
   readonly name: string;
@@ -31,7 +31,7 @@ function matchCronField(field: string, value: number): boolean {
 export function matchesCron(expression: string, date: Date): boolean {
   const parts = expression.trim().split(/\s+/);
   if (parts.length !== 5) {
-    throw new Error(`[Aether Cron] Invalid 5-field cron expression "${expression}"`);
+    throw new Error(`[SpireJS Cron] Invalid 5-field cron expression "${expression}"`);
   }
   const [min, hour, dom, mon, dow] = parts as [string, string, string, string, string];
   return (
@@ -44,7 +44,7 @@ export function matchesCron(expression: string, date: Date): boolean {
 }
 
 /**
- * Lifecycle-aware cron scheduler wired automatically to @Cron() methods by aether-go.
+ * Lifecycle-aware cron scheduler wired automatically to @Cron() methods by spire-go.
  * Starts on app.init() and cleans up its timer cleanly on app.destroy().
  */
 export class CronScheduler implements LifecycleAware {
@@ -82,7 +82,7 @@ export class CronScheduler implements LifecycleAware {
       if (minuteKey === this.lastTickMinute) return;
       this.lastTickMinute = minuteKey;
       void this.tick(now).catch((err) => {
-        console.error('[Aether Cron] Unhandled job error:', err);
+        console.error('[SpireJS Cron] Unhandled job error:', err);
       });
     }, 15_000);
     // Do not keep Node/Bun process alive solely because of cron timer during tests

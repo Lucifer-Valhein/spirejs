@@ -1,7 +1,7 @@
-import { Interceptor, type AetherInterceptor, type ExecutionContext } from '@aether/core';
+import { Interceptor, type SpireInterceptor, type ExecutionContext } from '@spirejs/core';
 
 @Interceptor()
-export class AuditInterceptor implements AetherInterceptor {
+export class AuditInterceptor implements SpireInterceptor {
   public readonly traces: string[] = [];
 
   async intercept<T>(context: ExecutionContext, next: () => Promise<T>): Promise<T> {

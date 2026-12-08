@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { InMemoryCacheAdapter, InMemoryRateLimiter } from '@aether/core';
-import { BearerJwtAuthAdapter, JwtService } from '@aether/auth';
-import { LocalStorageAdapter } from '@aether/storage';
-import { InMemoryQueueDriver } from '@aether/queues';
-import { SqliteTransactionManager } from '@aether/data';
+import { InMemoryCacheAdapter, InMemoryRateLimiter } from '@spirejs/core';
+import { BearerJwtAuthAdapter, JwtService } from '@spirejs/auth';
+import { LocalStorageAdapter } from '@spirejs/storage';
+import { InMemoryQueueDriver } from '@spirejs/queues';
+import { SqliteTransactionManager } from '@spirejs/data';
 import {
   runAuthAdapterConformance,
   runCacheAdapterConformance,
@@ -17,14 +17,14 @@ import {
   runTransactionManagerConformance,
 } from '../src/index.js';
 
-describe('@aether/adapter-tests — Built-In Adapter Conformance', () => {
+describe('@spirejs/adapter-tests — Built-In Adapter Conformance', () => {
   it('InMemoryCacheAdapter passes CacheAdapter conformance', async () => {
     const report = await runCacheAdapterConformance(() => new InMemoryCacheAdapter());
     assert.equal(report.passed, report.total);
   });
 
   it('LocalStorageAdapter passes StorageAdapter conformance', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'aether-storage-conf-'));
+    const dir = mkdtempSync(join(tmpdir(), 'spire-storage-conf-'));
     const report = await runStorageAdapterConformance(
       () => new LocalStorageAdapter(dir),
       () => rmSync(dir, { recursive: true, force: true }),

@@ -58,7 +58,7 @@ export function renderTemplate(template: string, data: Record<string, unknown>):
   return html(rendered);
 }
 
-export function swaggerUiHtml(specUrl = '/openapi.json', title = 'Aether API Docs'): string {
+export function swaggerUiHtml(specUrl = '/openapi.json', title = 'SpireJS API Docs'): string {
   return `<!doctype html>
 <html lang="en">
 <head>

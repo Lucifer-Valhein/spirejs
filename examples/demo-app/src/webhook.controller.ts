@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { Controller, Post, UnauthorizedError } from '@aether/core';
-import { ConfigService } from '@aether/config';
-import type { Headers, RawBody } from '@aether/http';
+import { Controller, Post, UnauthorizedError } from '@spirejs/core';
+import { ConfigService } from '@spirejs/config';
+import type { Headers, RawBody } from '@spirejs/http';
 
 export interface WebhookAck {
   verified: boolean;

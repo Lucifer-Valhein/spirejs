@@ -1,8 +1,8 @@
 {
-  "name": "@aether/storage",
-  "version": "0.2.0",
+  "name": "@spirejs/storage",
+  "version": "0.3.0",
   "license": "MIT",
-  "description": "Pluggable file & object storage adapter contracts (Local Disk + S3/R2/MinIO) for Aether.",
+  "description": "Pluggable file & object storage adapter contracts (Local Disk + S3/R2/MinIO) for SpireJS.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -20,7 +20,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "url": "https://github.com/Lucifer-Valhein/spirejs.git",
     "directory": "packages/storage"
   },
   "scripts": {

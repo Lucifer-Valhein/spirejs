@@ -25,7 +25,7 @@ function main(): void {
   const { command, projectPath, outDir } = parseArgs(process.argv);
 
   if (command !== 'generate') {
-    console.error(`Unknown command "${command}". Usage: aether generate [--project tsconfig.json] [--out src/generated]`);
+    console.error(`Unknown command "${command}". Usage: spirejs generate [--project tsconfig.json] [--out src/generated]`);
     process.exit(1);
   }
 
@@ -46,10 +46,10 @@ function main(): void {
   const elapsed = (performance.now() - started).toFixed(1);
 
   console.log(
-    `[Aether] AOT build succeeded in ${elapsed}ms -> ${analysis.orderedComponents.length} components (${nativeCount} native WASM), ${routeCount} routes.`,
+    `[SpireJS] AOT build succeeded in ${elapsed}ms -> ${analysis.orderedComponents.length} components (${nativeCount} native WASM), ${routeCount} routes.`,
   );
-  console.log(`[Aether] Emitted ${outFilePath}`);
-  console.log(`[Aether] Emitted ${openApiPath}`);
+  console.log(`[SpireJS] Emitted ${outFilePath}`);
+  console.log(`[SpireJS] Emitted ${openApiPath}`);
 }
 
 main();

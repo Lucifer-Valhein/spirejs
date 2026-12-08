@@ -1,4 +1,4 @@
-import type { AetherApp, ServerHandle } from '../types.js';
+import type { SpireApp, ServerHandle } from '../types.js';
 
 interface BunServeInstance {
   port: number;
@@ -16,15 +16,15 @@ interface BunGlobal {
 
 /**
  * Native Bun.serve() adapter — zero Express/Fastify overhead.
- * Directly passes Aether's WinterTC Fetch handler to Bun's native HTTP server.
+ * Directly passes SpireJS's WinterTC Fetch handler to Bun's native HTTP server.
  */
 export async function startBunServer(
-  app: AetherApp,
+  app: SpireApp,
   options: { port: number; hostname: string },
 ): Promise<ServerHandle> {
   const bun = (globalThis as unknown as { Bun?: BunGlobal }).Bun;
   if (!bun) {
-    throw new Error('[Aether] Bun runtime was requested, but globalThis.Bun is not available.');
+    throw new Error('[SpireJS] Bun runtime was requested, but globalThis.Bun is not available.');
   }
 
   await app.init();

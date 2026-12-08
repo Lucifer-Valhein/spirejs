@@ -1,5 +1,5 @@
-import { Job, Processor } from '@aether/core';
-import type { QueueJob } from '@aether/queues';
+import { Job, Processor } from '@spirejs/core';
+import type { QueueJob } from '@spirejs/queues';
 
 @Processor('shopify-sync')
 export class ShopifySyncProcessor {

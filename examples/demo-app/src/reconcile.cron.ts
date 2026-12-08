@@ -1,4 +1,4 @@
-import { Cron, Service } from '@aether/core';
+import { Cron, Service } from '@spirejs/core';
 
 @Service()
 export class InventoryReconcileCron {

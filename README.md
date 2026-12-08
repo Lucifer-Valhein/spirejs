@@ -1,4 +1,4 @@
-# Aether
+# SpireJS
 
 **The Quarkus / Micronaut of TypeScript** — a compile-time AOT, zero-reflection, polyglot enterprise backend framework for **Bun** and **Node.js**, powered by a **native Go AOT compiler** and **TypeScript 7**.
 
@@ -9,13 +9,13 @@
 
 ---
 
-## Why Aether?
+## Why SpireJS?
 
 Enterprise TypeScript teams shouldn't have to choose between **2016 runtime-reflection bloat** (NestJS + `reflect-metadata` + `class-validator` + Express) and **bare-bones micro-routers** (Hono / Elysia).
 
-Aether compiles your entire dependency graph, runtime validators, OpenAPI 3.1 spec, typed RPC client, and AOP wrappers **at build time in ~3ms using a standalone Go binary** — never patching `tsc`, never loading `reflect-metadata`, and running natively on **Bun (`Bun.serve`)** and **Node.js**.
+SpireJS compiles your entire dependency graph, runtime validators, OpenAPI 3.1 spec, typed RPC client, and AOP wrappers **at build time in ~3ms using a standalone Go binary** — never patching `tsc`, never loading `reflect-metadata`, and running natively on **Bun (`Bun.serve`)** and **Node.js**.
 
-| Feature | NestJS 11 | **Aether** |
+| Feature | NestJS 11 | **SpireJS** |
 | :--- | :--- | :--- |
 | **Dependency Injection** | Runtime `reflect-metadata` + `@Inject('STRING')` + `@Module()` arrays | **Compile-time Go AOT graph** with **real TypeScript interface injection** |
 | **Missing / Circular DI** | Crashes at runtime startup | **Fails at build time** in ~3ms with exact dependency cycle |
@@ -29,13 +29,13 @@ Aether compiles your entire dependency graph, runtime validators, OpenAPI 3.1 sp
 
 ## Measured Benchmarks (10,000 reqs @ 50 concurrency, Linux x86_64)
 
-| Metric | **Aether (Bun 1.4.5)** | **Aether (Node 22)** | NestJS 11 (Express + ValidationPipe) |
+| Metric | **SpireJS (Bun 1.4.5)** | **SpireJS (Node 22)** | NestJS 11 (Express + ValidationPipe) |
 | :--- | :--- | :--- | :--- |
 | **Cold Startup** | **`30.1 ms`** (`27.7×` faster) | `135.0 ms` | `833.5 ms` |
 | **Idle Memory (RSS)** | **`41.8 MB`** (`51%` less) | `60.7 MB` | `85.7 MB` |
 | **`GET /orders/:id`** | **`18,229 req/s`** (`p50: 2.09 ms`) | `10,252 req/s` (`p50: 3.93 ms`) | `3,864 req/s` (`p50: 9.93 ms`) |
 | **Validated `POST /orders`** *(nested DTO)* | **`13,931 req/s`** (`p50: 3.14 ms`) | `6,015 req/s` (`p50: 7.85 ms`) | `2,400 req/s` (`p50: 16.84 ms`) |
-| **AOT Codegen (51 components, 58 routes)** | **`~7.4 ms`** (`aether-go`) | **`~7.4 ms`** (`aether-go`) | Runtime reflection at startup |
+| **AOT Codegen (51 components, 58 routes)** | **`~7.4 ms`** (`spire-go`) | **`~7.4 ms`** (`spire-go`) | Runtime reflection at startup |
 
 See [benchmarks/README.md](benchmarks/README.md) to reproduce on your own machine.
 
@@ -96,7 +96,7 @@ export class OrderController {
 ### Create a New App
 
 ```bash
-npx create-aether my-app
+npx create-spirejs my-app
 cd my-app
 npm install
 npm test
@@ -107,7 +107,7 @@ npm run start:bun   # or: npm start (Node 22+)
 
 ```bash
 npm install
-npm run build:wasm --workspace=@aether/demo-app   # optional: rebuild Rust WASM demo
+npm run build:wasm --workspace=@spirejs/demo-app   # optional: rebuild Rust WASM demo
 npm test
 bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 ```
@@ -118,19 +118,19 @@ bun test examples/demo-app/dist/test/e2e.test.js  # verify on Bun too
 
 | Package | Description |
 | :--- | :--- |
-| `packages/compiler-go` | Native Go AOT compiler CLI (`aether-go generate` / `aether-go dev`) — goroutine-parallel TS parser, DI solver, inline validators, OpenAPI 3.1 & RPC client emitter |
-| `@aether/core` | Dual-compatible decorators (TC39 Stage 3 & legacy), `AsyncLocalStorage` context, AOT container, AOP (`@Transactional`, `@RateLimit`, `@Cacheable`), `CacheAdapter` (`InMemory` / `Redis`), `AetherLogger` |
-| `@aether/http` | Zero-allocation Node fast-path + WinterTC Fetch (`Bun.serve`), CORS, Security Headers, Static Files, `onRequestComplete` telemetry hook, `globalPrefix`, `RawBody`, Guards, Interceptors, ExceptionFilter, Actuator & Swagger UI (`/docs`) |
-| `@aether/auth` | Zero-dependency HS256 `JwtService`, scrypt `PasswordHasher`, `BearerJwtAuthAdapter`, and pluggable `AuthAdapter` contract |
-| `@aether/config` | Zero-dependency typed `.env` `ConfigService` |
-| `@aether/data` | `TransactionManager` adapters for **Drizzle, Prisma, Kysely, Sequelize, and Node 22 SQLite** |
-| `@aether/storage` | Pluggable `StorageAdapter` (`LocalStorageAdapter` + S3/R2/MinIO `S3StorageAdapter`) |
-| `@aether/queues` | `@Processor` / `@Job` + `BullMqQueueDriver`, `InMemoryQueueDriver`, and 5-field `CronScheduler` (`@Cron`) |
-| `@aether/ws` | `@WebSocketGateway` / `@SubscribeMessage` + `RealtimeHub` + `attachSocketIo` bridge |
-| `@aether/polyglot` | Zero-dependency WebAssembly service loader for Rust / Go / Zig modules |
-| `@aether/testing` | Zero-socket in-process `createTestClient(app)` harness |
-| `@aether/adapter-tests` | Zero-dependency conformance test kit for verifying community & official adapters |
-| `create-aether` | Zero-dependency project scaffolder CLI |
+| `packages/compiler-go` | Native Go AOT compiler CLI (`spire-go generate` / `spire-go dev`) — goroutine-parallel TS parser, DI solver, inline validators, OpenAPI 3.1 & RPC client emitter |
+| `@spirejs/core` | Dual-compatible decorators (TC39 Stage 3 & legacy), `AsyncLocalStorage` context, AOT container, AOP (`@Transactional`, `@RateLimit`, `@Cacheable`), `CacheAdapter` (`InMemory` / `Redis`), `SpireLogger` |
+| `@spirejs/http` | Zero-allocation Node fast-path + WinterTC Fetch (`Bun.serve`), CORS, Security Headers, Static Files, `onRequestComplete` telemetry hook, `globalPrefix`, `RawBody`, Guards, Interceptors, ExceptionFilter, Actuator & Swagger UI (`/docs`) |
+| `@spirejs/auth` | Zero-dependency HS256 `JwtService`, scrypt `PasswordHasher`, `BearerJwtAuthAdapter`, and pluggable `AuthAdapter` contract |
+| `@spirejs/config` | Zero-dependency typed `.env` `ConfigService` |
+| `@spirejs/data` | `TransactionManager` adapters for **Drizzle, Prisma, Kysely, Sequelize, and Node 22 SQLite** |
+| `@spirejs/storage` | Pluggable `StorageAdapter` (`LocalStorageAdapter` + S3/R2/MinIO `S3StorageAdapter`) |
+| `@spirejs/queues` | `@Processor` / `@Job` + `BullMqQueueDriver`, `InMemoryQueueDriver`, and 5-field `CronScheduler` (`@Cron`) |
+| `@spirejs/ws` | `@WebSocketGateway` / `@SubscribeMessage` + `RealtimeHub` + `attachSocketIo` bridge |
+| `@spirejs/polyglot` | Zero-dependency WebAssembly service loader for Rust / Go / Zig modules |
+| `@spirejs/testing` | Zero-socket in-process `createTestClient(app)` harness |
+| `@spirejs/adapter-tests` | Zero-dependency conformance test kit for verifying community & official adapters |
+| `create-spirejs` | Zero-dependency project scaffolder CLI |
 
 ---
 

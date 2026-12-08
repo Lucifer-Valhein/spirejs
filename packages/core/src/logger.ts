@@ -1,4 +1,4 @@
-import { AetherContext } from './context.js';
+import { SpireContext } from './context.js';
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
@@ -18,19 +18,19 @@ const LEVEL_RANK: Record<LogLevel, number> = {
  * Context-aware structured logger replacing NestJS Logger.
  * Automatically enriches every log entry with `requestId` and `tenantId` from AsyncLocalStorage.
  */
-export class AetherLogger {
+export class SpireLogger {
   private readonly scope: string;
   private readonly jsonMode: boolean;
   private readonly minRank: number;
 
-  constructor(scope = 'Aether', options: LoggerOptions = {}) {
+  constructor(scope = 'SpireJS', options: LoggerOptions = {}) {
     this.scope = scope;
     this.jsonMode = options.json ?? process.env.NODE_ENV === 'production';
     this.minRank = LEVEL_RANK[options.minLevel ?? 'info'];
   }
 
-  child(scope: string): AetherLogger {
-    return new AetherLogger(scope, {
+  child(scope: string): SpireLogger {
+    return new SpireLogger(scope, {
       json: this.jsonMode,
       minLevel: (Object.keys(LEVEL_RANK).find((k) => LEVEL_RANK[k as LogLevel] === this.minRank) ??
         'info') as LogLevel,
@@ -62,7 +62,7 @@ export class AetherLogger {
   }
 
   formatEntry(level: LogLevel, message: string, meta?: Record<string, unknown>): Record<string, unknown> {
-    const ctx = AetherContext.current();
+    const ctx = SpireContext.current();
     return {
       ts: new Date().toISOString(),
       level,

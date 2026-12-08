@@ -1,3 +1,3 @@
-module aether/compiler-go
+module spirejs/compiler-go
 
 go 1.23

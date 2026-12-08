@@ -6,7 +6,7 @@ body:
   - type: dropdown
     id: contract
     attributes:
-      label: Aether Adapter Contract
+      label: SpireJS Adapter Contract
       options:
         - TransactionManager (Database / ORM)
         - CacheAdapter (Cache)
@@ -37,5 +37,5 @@ body:
     attributes:
       label: Conformance Checklist
       options:
-        - label: Verified with `@aether/adapter-tests` conformance suite (if already implemented).
+        - label: Verified with `@spirejs/adapter-tests` conformance suite (if already implemented).
         - label: I would like to list this adapter in `ECOSYSTEM.md`.

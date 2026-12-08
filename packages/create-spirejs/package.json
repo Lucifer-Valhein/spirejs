@@ -1,17 +1,17 @@
 {
-  "name": "create-aether",
-  "version": "0.2.0",
+  "name": "create-spirejs",
+  "version": "0.3.0",
   "license": "MIT",
-  "description": "Scaffold a new Aether TypeScript 7 + Bun/Node AOT backend application in seconds.",
+  "description": "Scaffold a new SpireJS TypeScript 7 + Bun/Node AOT backend application in seconds.",
   "type": "module",
   "bin": {
-    "create-aether": "./dist/cli.js"
+    "create-spirejs": "./dist/cli.js"
   },
   "files": [
     "dist"
   ],
   "keywords": [
-    "aether",
+    "spirejs",
     "typescript",
     "bun",
     "nodejs",
@@ -27,7 +27,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Lucifer-Valhein/aether.git",
-    "directory": "packages/create-aether"
+    "url": "https://github.com/Lucifer-Valhein/spirejs.git",
+    "directory": "packages/create-spirejs"
   }
 }

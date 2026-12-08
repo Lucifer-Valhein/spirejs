@@ -1,9 +1,9 @@
-import { NativeService } from '@aether/core';
+import { NativeService } from '@spirejs/core';
 import type { IPricingEngine } from './contracts.js';
 
 /**
  * Polyglot binding: registers the compiled Rust WASM binary as a first-class
- * injectable provider for `IPricingEngine` in Aether's AOT DI container.
+ * injectable provider for `IPricingEngine` in SpireJS's AOT DI container.
  */
 @NativeService({ wasm: './native/pricing_engine.wasm' })
 export abstract class RustPricingEngine implements IPricingEngine {

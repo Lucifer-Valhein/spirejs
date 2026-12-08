@@ -1,4 +1,4 @@
-import { AetherContext, type TransactionManager } from '@aether/core';
+import { SpireContext, type TransactionManager } from '@spirejs/core';
 
 export interface DrizzleDbLike<TTx = unknown> {
   transaction<T>(callback: (tx: TTx) => Promise<T>): Promise<T>;
@@ -9,7 +9,7 @@ export interface DrizzleDbLike<TTx = unknown> {
  * or fall back to the root Drizzle `db` instance.
  */
 export function currentDrizzleDb<TDb>(fallback: TDb): TDb {
-  return AetherContext.getTransaction<TDb>() ?? fallback;
+  return SpireContext.getTransaction<TDb>() ?? fallback;
 }
 
 /**

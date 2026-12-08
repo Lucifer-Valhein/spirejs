@@ -1,4 +1,4 @@
-import type { LifecycleAware } from '@aether/core';
+import type { LifecycleAware } from '@spirejs/core';
 import type { EnqueueOptions, JobHandler, QueueDriver } from './index.js';
 
 export interface BullMqQueueLike {
@@ -23,7 +23,7 @@ export interface BullMqAdapterOptions {
 
 /**
  * Production BullMQ + Redis QueueDriver adapter.
- * Connects Aether's @Processor() / @Job() decorators directly to existing Redis/BullMQ infrastructure.
+ * Connects SpireJS's @Processor() / @Job() decorators directly to existing Redis/BullMQ infrastructure.
  */
 export class BullMqQueueDriver implements QueueDriver, LifecycleAware {
   private readonly queues = new Map<string, BullMqQueueLike>();
@@ -47,7 +47,7 @@ export class BullMqQueueDriver implements QueueDriver, LifecycleAware {
           const map = this.handlers.get(queue);
           const fn = map?.get(job.name) ?? map?.get('*');
           if (!fn) {
-            throw new Error(`[Aether BullMQ] No @Job handler for "${queue}:${job.name}"`);
+            throw new Error(`[SpireJS BullMQ] No @Job handler for "${queue}:${job.name}"`);
           }
           await fn({
             id: String(job.id ?? ''),

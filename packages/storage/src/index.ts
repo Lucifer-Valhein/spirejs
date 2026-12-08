@@ -32,7 +32,7 @@ export class LocalStorageAdapter implements StorageAdapter {
     const cleaned = key.replace(/^\/+/, '');
     const target = resolve(this.root, cleaned);
     if (target !== this.root && !target.startsWith(this.root + sep)) {
-      throw new Error(`[Aether Storage] Path traversal blocked for key "${key}"`);
+      throw new Error(`[SpireJS Storage] Path traversal blocked for key "${key}"`);
     }
     return target;
   }
@@ -74,7 +74,7 @@ export interface S3AdapterOptions {
 
 /**
  * Duck-typed S3-compatible StorageAdapter (AWS S3, Cloudflare R2, MinIO, Spaces).
- * Zero hard dependency on @aws-sdk/client-s3 inside @aether/storage.
+ * Zero hard dependency on @aws-sdk/client-s3 inside @spirejs/storage.
  */
 export class S3StorageAdapter implements StorageAdapter {
   constructor(private readonly opts: S3AdapterOptions) {}

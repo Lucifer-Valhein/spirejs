@@ -9,15 +9,15 @@ import {
   createAuthGuard,
   JwtService,
   PasswordHasher,
-} from '@aether/auth';
+} from '@spirejs/auth';
 import {
-  AetherContext,
-  AetherLogger,
+  SpireContext,
+  SpireLogger,
   defaultRateLimiter,
   InMemoryCacheAdapter,
   invokeCacheable,
-} from '@aether/core';
-import { ConfigService } from '@aether/config';
+} from '@spirejs/core';
+import { ConfigService } from '@spirejs/config';
 import {
   DrizzleTransactionManager,
   KyselyTransactionManager,
@@ -25,24 +25,24 @@ import {
   SqliteTransactionManager,
   SequelizeTransactionManager,
   currentSequelizeTransaction,
-} from '@aether/data';
-import { download, renderTemplate, startServer, type AetherApp, type RequestMetric, type ServerHandle } from '@aether/http';
-import { CronScheduler, InMemoryQueueDriver } from '@aether/queues';
-import { LocalStorageAdapter } from '@aether/storage';
-import { createTestClient } from '@aether/testing';
-import { RealtimeHub, type SocketClient } from '@aether/ws';
+} from '@spirejs/data';
+import { download, renderTemplate, startServer, type SpireApp, type RequestMetric, type ServerHandle } from '@spirejs/http';
+import { CronScheduler, InMemoryQueueDriver } from '@spirejs/queues';
+import { LocalStorageAdapter } from '@spirejs/storage';
+import { createTestClient } from '@spirejs/testing';
+import { RealtimeHub, type SocketClient } from '@spirejs/ws';
 import { AuditInterceptor } from '../src/audit.interceptor.js';
 import { InventoryReconcileCron } from '../src/reconcile.cron.js';
 import { ShopifySyncProcessor } from '../src/sync.processor.js';
 import { createApp } from '../src/generated/app.gen.js';
-import { createAetherClient } from '../src/generated/client.gen.js';
+import { createSpireClient } from '../src/generated/client.gen.js';
 
-describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
+describe('SpireJS Framework Full-Stack Enterprise E2E Proof', () => {
   let txManager: SqliteTransactionManager;
   let queueDriver: InMemoryQueueDriver;
   let cronScheduler: CronScheduler;
   let realtimeHub: RealtimeHub;
-  let app: AetherApp;
+  let app: SpireApp;
   let server: ServerHandle;
   const recordedMetrics: RequestMetric[] = [];
 
@@ -153,7 +153,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
   });
 
   it('supports end-to-end typed RPC Client (client.gen.ts) + Rust WASM + @Transactional rollback + @RateLimit', async () => {
-    const client = createAetherClient({
+    const client = createSpireClient({
       baseUrl: server.url,
       prefix: 'v1',
       headers: { 'x-tenant-id': 'tenant-rpc' },
@@ -163,7 +163,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
       body: {
         storeId: 101,
         currency: 'USD',
-        notes: 'Created via typed Aether RPC client',
+        notes: 'Created via typed SpireJS RPC client',
         items: [
           { sku: 'DUNK-LOW-10', priceCents: 20000, feeBps: 1500 },
           { sku: 'JORDAN-4-9', priceCents: 35000, feeBps: 1000 },
@@ -242,7 +242,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.deepEqual(received, [{ event: 'inventory.updated', payload: { sku: 'AJ1' } }]);
   });
 
-  it('triggers @Cron() via CronScheduler, verifies SequelizeTransactionManager, and runs zero-socket AetherTestClient', async () => {
+  it('triggers @Cron() via CronScheduler, verifies SequelizeTransactionManager, and runs zero-socket SpireTestClient', async () => {
     // @Cron('*/5 * * * *') fires on minute 10, skips minute 11
     const cronSvc = app.container.get<InventoryReconcileCron>('InventoryReconcileCron');
     const ranAt10 = await cronScheduler.tick(new Date(2026, 11, 8, 14, 10, 0));
@@ -265,7 +265,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     });
     assert.equal(observed, fakeTx);
 
-    // Zero-socket in-process @aether/testing client
+    // Zero-socket in-process @spirejs/testing client
     const testClient = createTestClient(app);
     const res = await testClient.get<{ actor: string; permissions: string[] }>('/v1/orders/secure/whoami', {
       headers: { 'x-api-key': 'super-secret-merchant-key' },
@@ -277,7 +277,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.ok(server.rawServer, 'ServerHandle should expose rawServer for Socket.io');
   });
 
-  it('enforces JSDoc value constraints, normalizes empty/null query params, enriches AetherLogger, and renders downloads/templates', async () => {
+  it('enforces JSDoc value constraints, normalizes empty/null query params, enriches SpireLogger, and renders downloads/templates', async () => {
     const testClient = createTestClient(app);
 
     // 1. JSDoc constraints reject whitespace-only SKU, non-integer priceCents, and empty items[]
@@ -302,9 +302,9 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     const normRes = await testClient.get('/v1/orders?currency=&extra=null');
     assert.equal(normRes.status, 200);
 
-    // 3. Context-aware AetherLogger automatically stamps requestId & tenantId
-    const logger = new AetherLogger('OrdersService');
-    const entry = AetherContext.run({ requestId: 'req-42', tenantId: 'store-9' }, () =>
+    // 3. Context-aware SpireLogger automatically stamps requestId & tenantId
+    const logger = new SpireLogger('OrdersService');
+    const entry = SpireContext.run({ requestId: 'req-42', tenantId: 'store-9' }, () =>
       logger.formatEntry('info', 'Synced inventory'),
     );
     assert.equal(entry.requestId, 'req-42');
@@ -318,7 +318,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(await htmlRes.text(), '<h1>Hello &lt;Merchant&gt;</h1>');
   });
 
-  it('verifies daily-driver adapters: Drizzle/Prisma/Kysely, @aether/auth JWT+scrypt, @aether/storage, CacheAdapter, Security Headers & Telemetry', async () => {
+  it('verifies daily-driver adapters: Drizzle/Prisma/Kysely, @spirejs/auth JWT+scrypt, @spirejs/storage, CacheAdapter, Security Headers & Telemetry', async () => {
     // 1. Security headers + telemetry hook recorded on requests
     const testClient = createTestClient(app);
     const hRes = await testClient.get('/health');
@@ -336,7 +336,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.deepEqual(await pMgr.runInTransaction(async (tx) => tx), { kind: 'prisma' });
     assert.deepEqual(await kMgr.runInTransaction(async (tx) => tx), { kind: 'kysely' });
 
-    // 3. @aether/auth JWT (HS256) + scrypt PasswordHasher + BearerJwtAuthAdapter
+    // 3. @spirejs/auth JWT (HS256) + scrypt PasswordHasher + BearerJwtAuthAdapter
     const jwt = new JwtService('super-long-production-secret-key-2026');
     const token = jwt.sign({ userId: 7, role: 'admin' }, { expiresInSec: 60 });
     const claims = jwt.verify<{ userId: number; role: string }>(token);
@@ -364,7 +364,7 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(ok, true);
     assert.equal((state.get('user') as { userId: number }).userId, 7);
 
-    // 4. @aether/core CacheAdapter + invokeCacheable AOP
+    // 4. @spirejs/core CacheAdapter + invokeCacheable AOP
     const cache = new InMemoryCacheAdapter();
     let computeCalls = 0;
     const r1 = await invokeCacheable({ key: 'k', ttlMs: 5000 }, [42], async () => ++computeCalls, cache);
@@ -373,8 +373,8 @@ describe('Aether Framework Full-Stack Enterprise E2E Proof', () => {
     assert.equal(r2, 1);
     assert.equal(computeCalls, 1);
 
-    // 5. @aether/storage LocalStorageAdapter + path-traversal protection
-    const tmpDir = mkdtempSync(join(tmpdir(), 'aether-storage-'));
+    // 5. @spirejs/storage LocalStorageAdapter + path-traversal protection
+    const tmpDir = mkdtempSync(join(tmpdir(), 'spire-storage-'));
     try {
       const storage = new LocalStorageAdapter(tmpDir);
       await storage.put('invoices/2026/inv-1.txt', 'paid');

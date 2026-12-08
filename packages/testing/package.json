@@ -1,6 +1,6 @@
 {
-  "name": "@aether/testing",
-  "version": "0.2.0",
+  "name": "@spirejs/testing",
+  "version": "0.3.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,8 +11,8 @@
     }
   },
   "dependencies": {
-    "@aether/core": "*",
-    "@aether/http": "*"
+    "@spirejs/core": "*",
+    "@spirejs/http": "*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json"
@@ -26,7 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "url": "https://github.com/Lucifer-Valhein/spirejs.git",
     "directory": "packages/testing"
   }
 }

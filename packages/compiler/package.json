@@ -1,11 +1,11 @@
 {
-  "name": "@aether/compiler",
-  "version": "0.2.0",
+  "name": "@spirejs/compiler",
+  "version": "0.3.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "aether": "./dist/cli.js"
+    "spirejs": "./dist/cli.js"
   },
   "exports": {
     ".": {
@@ -29,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "url": "https://github.com/Lucifer-Valhein/spirejs.git",
     "directory": "packages/compiler"
   }
 }

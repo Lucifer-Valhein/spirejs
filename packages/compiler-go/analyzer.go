@@ -124,7 +124,7 @@ var externalInfraTokens = map[string]bool{
 	"TransactionManager":       true,
 	"SqliteTransactionManager": true,
 	"ConfigService":            true,
-	"AetherLogger":             true,
+	"SpireLogger":             true,
 	"CacheAdapter":             true,
 	"InMemoryCacheAdapter":     true,
 	"RateLimiterAdapter":       true,
@@ -136,18 +136,18 @@ var externalInfraTokens = map[string]bool{
 	"RealtimeHub":              true,
 }
 
-type aetherConfigFile struct {
+type spireConfigFile struct {
 	ExternalProviders []string `json:"externalProviders"`
 }
 
 func loadExternalProviders(projectRoot string) map[string]bool {
 	out := make(map[string]bool)
-	cfgPath := filepath.Join(projectRoot, "aether.json")
+	cfgPath := filepath.Join(projectRoot, "spire.json")
 	raw, err := os.ReadFile(cfgPath)
 	if err != nil {
 		return out
 	}
-	var cfg aetherConfigFile
+	var cfg spireConfigFile
 	if err := json.Unmarshal(raw, &cfg); err == nil {
 		for _, p := range cfg.ExternalProviders {
 			if p != "" {
@@ -256,7 +256,7 @@ func analyzeProject(projectRoot string) (*AnalysisResult, error) {
 		for _, token := range comp.Provides {
 			if existing, ok := providerMap[token]; ok && existing.ID != comp.ID {
 				return nil, fmt.Errorf(
-					"[Aether Go Compiler Error] Ambiguous DI provider for token %q: both %s (%s) and %s (%s) provide it",
+					"[SpireJS Go Compiler Error] Ambiguous DI provider for token %q: both %s (%s) and %s (%s) provide it",
 					token, existing.ClassName, existing.RelativePath, comp.ClassName, comp.RelativePath,
 				)
 			}
@@ -285,7 +285,7 @@ func analyzeProject(projectRoot string) (*AnalysisResult, error) {
 				}
 			}
 			cycle := append(append([]string{}, stack[cycleStart:]...), comp.ID)
-			return fmt.Errorf("[Aether Go Compiler Error] Circular dependency detected: %s", strings.Join(cycle, " -> "))
+			return fmt.Errorf("[SpireJS Go Compiler Error] Circular dependency detected: %s", strings.Join(cycle, " -> "))
 		}
 
 		visiting[comp.ID] = true
@@ -311,7 +311,7 @@ func analyzeProject(projectRoot string) (*AnalysisResult, error) {
 					continue
 				}
 				return fmt.Errorf(
-					"[Aether Go Compiler Error] Unresolved dependency %q required by %s (%s)",
+					"[SpireJS Go Compiler Error] Unresolved dependency %q required by %s (%s)",
 					depToken, comp.ClassName, comp.RelativePath,
 				)
 			}
@@ -421,7 +421,7 @@ func analyzeClass(filePath, projectRoot string, cls ClassAST, reg *TypeRegistry)
 			kind = "native"
 			w, ok := dec.ObjProps["wasm"].(string)
 			if !ok || w == "" {
-				return nil, fmt.Errorf("[Aether Go Compiler Error] @NativeService on %s requires { wasm: \"<path>\" }", cls.Name)
+				return nil, fmt.Errorf("[SpireJS Go Compiler Error] @NativeService on %s requires { wasm: \"<path>\" }", cls.Name)
 			}
 			wasmPath = w
 		case "UseGuards":
@@ -448,11 +448,11 @@ func analyzeClass(filePath, projectRoot string, cls ClassAST, reg *TypeRegistry)
 		seen[explicitToken] = true
 		provides = append(provides, explicitToken)
 	}
-	// Skip framework utility interfaces that multiple classes share (e.g. LifecycleAware, CanActivate, AetherInterceptor)
+	// Skip framework utility interfaces that multiple classes share (e.g. LifecycleAware, CanActivate, SpireInterceptor)
 	ignoredInterfaces := map[string]bool{
 		"LifecycleAware":    true,
 		"CanActivate":       true,
-		"AetherInterceptor": true,
+		"SpireInterceptor": true,
 	}
 	for _, iface := range cls.Implements {
 		if iface != "" && !seen[iface] && !ignoredInterfaces[iface] {
@@ -465,7 +465,7 @@ func analyzeClass(filePath, projectRoot string, cls ClassAST, reg *TypeRegistry)
 	if kind != "native" {
 		for _, p := range cls.CtorParams {
 			if p.Type == nil || p.Type.Kind != TypeNamed || p.Type.Name == "" {
-				return nil, fmt.Errorf("[Aether Go Compiler Error] Constructor param %q of %s (%s) must have an explicit type annotation", p.Name, cls.Name, relPath)
+				return nil, fmt.Errorf("[SpireJS Go Compiler Error] Constructor param %q of %s (%s) must have an explicit type annotation", p.Name, cls.Name, relPath)
 			}
 			dependsOn = append(dependsOn, p.Type.Name)
 		}
@@ -563,7 +563,7 @@ func analyzeClass(filePath, projectRoot string, cls ClassAST, reg *TypeRegistry)
 			var routeParams []RouteParamMeta
 			for _, p := range m.Params {
 				if p.Type == nil || p.Type.Kind != TypeNamed {
-					return nil, fmt.Errorf("[Aether Go Compiler Error] Route param %q in %s.%s must use Body<T>, Params<T>, Query<T>, Headers<T>, RawBody, Context, or Request", p.Name, cls.Name, m.Name)
+					return nil, fmt.Errorf("[SpireJS Go Compiler Error] Route param %q in %s.%s must use Body<T>, Params<T>, Query<T>, Headers<T>, RawBody, Context, or Request", p.Name, cls.Name, m.Name)
 				}
 				switch p.Type.Name {
 				case "Body":
@@ -598,7 +598,7 @@ func analyzeClass(filePath, projectRoot string, cls ClassAST, reg *TypeRegistry)
 				case "Request":
 					routeParams = append(routeParams, RouteParamMeta{Name: p.Name, Source: "request"})
 				default:
-					return nil, fmt.Errorf("[Aether Go Compiler Error] Unsupported route param wrapper %q in %s.%s", p.Type.Name, cls.Name, m.Name)
+					return nil, fmt.Errorf("[SpireJS Go Compiler Error] Unsupported route param wrapper %q in %s.%s", p.Type.Name, cls.Name, m.Name)
 				}
 			}
 

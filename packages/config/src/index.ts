@@ -53,7 +53,7 @@ export class ConfigService {
   getOrThrow(key: string): string {
     const v = this.values[key];
     if (v === undefined || v === '') {
-      throw new Error(`[Aether Config] Missing required environment variable "${key}"`);
+      throw new Error(`[SpireJS Config] Missing required environment variable "${key}"`);
     }
     return v;
   }
@@ -62,11 +62,11 @@ export class ConfigService {
     const raw = this.values[key];
     if (raw === undefined || raw === '') {
       if (defaultValue !== undefined) return defaultValue;
-      throw new Error(`[Aether Config] Missing required numeric variable "${key}"`);
+      throw new Error(`[SpireJS Config] Missing required numeric variable "${key}"`);
     }
     const num = Number(raw);
     if (Number.isNaN(num)) {
-      throw new Error(`[Aether Config] Variable "${key}" is not a valid number (got "${raw}")`);
+      throw new Error(`[SpireJS Config] Variable "${key}" is not a valid number (got "${raw}")`);
     }
     return num;
   }

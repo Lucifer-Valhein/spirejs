@@ -1,6 +1,6 @@
-# Aether Adapter Architecture & Authoring Guide
+# SpireJS Adapter Architecture & Authoring Guide
 
-Aether keeps its core tiny and zero-bloat by defining **clean, duck-typed adapter contracts** for every infrastructure layer. You can swap databases, caches, queues, auth providers, object storage, or telemetry backends without touching application or controller code.
+SpireJS keeps its core tiny and zero-bloat by defining **clean, duck-typed adapter contracts** for every infrastructure layer. You can swap databases, caches, queues, auth providers, object storage, or telemetry backends without touching application or controller code.
 
 ---
 
@@ -8,25 +8,25 @@ Aether keeps its core tiny and zero-bloat by defining **clean, duck-typed adapte
 
 | Layer | Contract Interface | Built-In / Ready Adapters | Package |
 | :--- | :--- | :--- | :--- |
-| **Database Transactions** | `TransactionManager` | `DrizzleTransactionManager`, `PrismaTransactionManager`, `KyselyTransactionManager`, `SequelizeTransactionManager`, `SqliteTransactionManager` | `@aether/data` |
-| **Caching (`@Cacheable`)** | `CacheAdapter` | `InMemoryCacheAdapter` (LRU + TTL), `RedisCacheAdapter` (`ioredis` / `node-redis`) | `@aether/core` |
-| **Rate Limiting (`@RateLimit`)** | `RateLimiterAdapter` | `InMemoryRateLimiter` (sliding-window, tenant-aware) | `@aether/core` |
-| **Authentication** | `AuthAdapter<TUser>` | `JwtService` (HS256), `BearerJwtAuthAdapter`, `PasswordHasher` (`scrypt`) | `@aether/auth` |
-| **File & Object Storage** | `StorageAdapter` | `LocalStorageAdapter` (path-traversal safe), `S3StorageAdapter` (AWS S3 / R2 / MinIO) | `@aether/storage` |
-| **Queues & Scheduling** | `QueueDriver` | `InMemoryQueueDriver`, `BullMqQueueDriver`, `CronScheduler` | `@aether/queues` |
-| **Real-Time / WebSockets** | `RealtimeHub` | `attachSocketIo` (Socket.io), in-memory room hub | `@aether/ws` |
-| **Observability / Telemetry** | `http.onRequestComplete` | Hook for OpenTelemetry, Prometheus, Datadog, Sentry | `@aether/http` |
-| **Any Third-Party Library** | `aether.json` `externalProviders` | Inject any npm SDK (`Stripe`, `OpenAI`, `Shopify`, `Redis`) directly with zero wrapper | `aether-go` |
+| **Database Transactions** | `TransactionManager` | `DrizzleTransactionManager`, `PrismaTransactionManager`, `KyselyTransactionManager`, `SequelizeTransactionManager`, `SqliteTransactionManager` | `@spirejs/data` |
+| **Caching (`@Cacheable`)** | `CacheAdapter` | `InMemoryCacheAdapter` (LRU + TTL), `RedisCacheAdapter` (`ioredis` / `node-redis`) | `@spirejs/core` |
+| **Rate Limiting (`@RateLimit`)** | `RateLimiterAdapter` | `InMemoryRateLimiter` (sliding-window, tenant-aware) | `@spirejs/core` |
+| **Authentication** | `AuthAdapter<TUser>` | `JwtService` (HS256), `BearerJwtAuthAdapter`, `PasswordHasher` (`scrypt`) | `@spirejs/auth` |
+| **File & Object Storage** | `StorageAdapter` | `LocalStorageAdapter` (path-traversal safe), `S3StorageAdapter` (AWS S3 / R2 / MinIO) | `@spirejs/storage` |
+| **Queues & Scheduling** | `QueueDriver` | `InMemoryQueueDriver`, `BullMqQueueDriver`, `CronScheduler` | `@spirejs/queues` |
+| **Real-Time / WebSockets** | `RealtimeHub` | `attachSocketIo` (Socket.io), in-memory room hub | `@spirejs/ws` |
+| **Observability / Telemetry** | `http.onRequestComplete` | Hook for OpenTelemetry, Prometheus, Datadog, Sentry | `@spirejs/http` |
+| **Any Third-Party Library** | `spire.json` `externalProviders` | Inject any npm SDK (`Stripe`, `OpenAI`, `Shopify`, `Redis`) directly with zero wrapper | `spire-go` |
 
 ---
 
 ## Writing a Custom Adapter (Example: Distributed Cache or Auth)
 
-Every Aether adapter is a plain TypeScript class implementing one small interface — **no decorators, no `reflect-metadata`, no framework lock-in**:
+Every SpireJS adapter is a plain TypeScript class implementing one small interface — **no decorators, no `reflect-metadata`, no framework lock-in**:
 
 ```ts
-import type { AuthAdapter } from '@aether/auth';
-import type { ExecutionContext } from '@aether/core';
+import type { AuthAdapter } from '@spirejs/auth';
+import type { ExecutionContext } from '@spirejs/core';
 
 export class ClerkAuthAdapter implements AuthAdapter<{ userId: string }> {
   async verifyRequest(ctx: ExecutionContext) {
@@ -56,9 +56,9 @@ const app = createApp({
 
 ---
 
-## Injecting Arbitrary Third-Party Clients (`aether.json`)
+## Injecting Arbitrary Third-Party Clients (`spire.json`)
 
-For any SDK that doesn't even need an adapter interface (e.g., `Stripe`, `ShopifyClient`, `Sequelize`), declare the token in `aether.json`:
+For any SDK that doesn't even need an adapter interface (e.g., `Stripe`, `ShopifyClient`, `Sequelize`), declare the token in `spire.json`:
 
 ```json
 {
@@ -66,19 +66,19 @@ For any SDK that doesn't even need an adapter interface (e.g., `Stripe`, `Shopif
 }
 ```
 
-`aether-go` keeps strict compile-time dependency checking intact and adds strongly typed `providers: { RedisClient: unknown; Stripe: unknown }` to `createApp(...)`.
+`spire-go` keeps strict compile-time dependency checking intact and adds strongly typed `providers: { RedisClient: unknown; Stripe: unknown }` to `createApp(...)`.
 
 ---
 
 ## Testing & Publishing Community Adapters
 
-Use `@aether/adapter-tests` to verify any custom adapter against Aether's official v1 contract before publishing it to npm:
+Use `@spirejs/adapter-tests` to verify any custom adapter against SpireJS's official v1 contract before publishing it to npm:
 
 ```ts
-import { runCacheAdapterConformance } from '@aether/adapter-tests';
+import { runCacheAdapterConformance } from '@spirejs/adapter-tests';
 import { MyCustomCache } from './index.js';
 
 await runCacheAdapterConformance(() => new MyCustomCache());
 ```
 
-Once verified, open a PR to add your package to the open community directory in [`ECOSYSTEM.md`](../ECOSYSTEM.md) — no core-team merge is needed to ship an Aether adapter.
+Once verified, open a PR to add your package to the open community directory in [`ECOSYSTEM.md`](../ECOSYSTEM.md) — no core-team merge is needed to ship an SpireJS adapter.

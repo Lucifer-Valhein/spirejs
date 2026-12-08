@@ -1,4 +1,4 @@
-import { AetherContext, type TransactionManager } from '@aether/core';
+import { SpireContext, type TransactionManager } from '@spirejs/core';
 
 export interface KyselyDbLike<TTx = unknown> {
   transaction(): {
@@ -11,7 +11,7 @@ export interface KyselyDbLike<TTx = unknown> {
  * or fall back to the root Kysely instance.
  */
 export function currentKyselyDb<TDb>(fallback: TDb): TDb {
-  return AetherContext.getTransaction<TDb>() ?? fallback;
+  return SpireContext.getTransaction<TDb>() ?? fallback;
 }
 
 /**

@@ -1,19 +1,19 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 import {
-  AetherContainer,
-  AetherContext,
+  SpireContainer,
+  SpireContext,
   BadRequestError,
   ForbiddenError,
   HttpError,
   RateLimitError,
-  type AetherInterceptor,
+  type SpireInterceptor,
   type ExecutionContext,
-} from '@aether/core';
+} from '@spirejs/core';
 import { swaggerUiHtml } from './responses.js';
 import type {
-  AetherApp,
-  AetherAppOptions,
+  SpireApp,
+  SpireAppOptions,
   CorsOptions,
   DispatchInput,
   DispatchResult,
@@ -71,7 +71,7 @@ function normalizePath(path: string): string {
   return start === end ? '/' : '/' + path.slice(start, end);
 }
 
-function applyGlobalPrefix(path: string, opts?: AetherAppOptions['globalPrefix']): string {
+function applyGlobalPrefix(path: string, opts?: SpireAppOptions['globalPrefix']): string {
   const norm = normalizePath(path);
   if (!opts || !opts.prefix) return norm;
   const excluded = (opts.exclude ?? []).map(normalizePath);
@@ -175,7 +175,7 @@ function makeJsonResult(
     'content-type': 'application/json; charset=utf-8',
     ...extraHeaders,
   };
-  const requestId = AetherContext.requestId();
+  const requestId = SpireContext.requestId();
   if (requestId) {
     headers['x-request-id'] = requestId;
   }
@@ -189,14 +189,14 @@ function makeJsonResult(
 const EMPTY_PARAMS: Record<string, string> = Object.freeze({});
 const EMPTY_QUERY: Record<string, string> = Object.freeze({});
 
-export function createAetherApp(config: {
-  container: AetherContainer;
+export function createSpireApp(config: {
+  container: SpireContainer;
   routes: RouteDefinition[];
   openApiSpec: Record<string, unknown>;
-  options?: AetherAppOptions;
-}): AetherApp {
+  options?: SpireAppOptions;
+}): SpireApp {
   const { container, openApiSpec } = config;
-  const options: AetherAppOptions = config.options ?? {};
+  const options: SpireAppOptions = config.options ?? {};
 
   const staticRoutes = new Map<string, RouteDefinition>();
   const dynamicByMethod = new Map<string, CompiledDynamicRoute[]>();
@@ -274,7 +274,7 @@ export function createAetherApp(config: {
     const tenantId = input.headers['x-tenant-id'];
     const baseHeaders = { ...secHeaders, ...buildCorsHeaders(options.cors, input.headers) };
 
-    return AetherContext.run({ requestId, tenantId }, async () => {
+    return SpireContext.run({ requestId, tenantId }, async () => {
       const method = input.method.toUpperCase() as HttpMethod | 'OPTIONS';
       const { pathname, queryStr } = splitPathAndQuery(input.rawUrl);
       let matchedController: string | undefined;
@@ -287,7 +287,7 @@ export function createAetherApp(config: {
             path: pathname,
             status: res.status,
             durationMs: performance.now() - reqStart,
-            requestId: AetherContext.requestId(),
+            requestId: SpireContext.requestId(),
             tenantId,
             controller: matchedController,
             action: matchedAction,
@@ -327,7 +327,7 @@ export function createAetherApp(config: {
             makeJsonResult(
               {
                 status: 'UP',
-                framework: 'aether',
+                framework: 'spirejs',
                 uptimeMs: Date.now() - startedAt,
                 runtime: runtimeName,
               },
@@ -344,7 +344,7 @@ export function createAetherApp(config: {
             'content-type': 'application/json; charset=utf-8',
             ...baseHeaders,
           };
-          const rid = AetherContext.requestId();
+          const rid = SpireContext.requestId();
           if (rid) headers['x-request-id'] = rid;
           return finish({ status: 200, headers, body: cachedOpenApiJson });
         }
@@ -405,7 +405,7 @@ export function createAetherApp(config: {
         }
 
         // 2. Build Interceptor Chain wrapping the route handler
-        const interceptors: AetherInterceptor[] = [
+        const interceptors: SpireInterceptor[] = [
           ...(options.globalInterceptors ?? []),
           ...(route.interceptors ?? []),
         ];

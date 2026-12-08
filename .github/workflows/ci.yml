@@ -37,7 +37,7 @@ jobs:
         run: npm ci || npm install
 
       - name: Build Rust WASM demo service
-        run: npm run build:wasm --workspace=@aether/demo-app
+        run: npm run build:wasm --workspace=@spirejs/demo-app
 
       - name: Run Go compiler unit tests, TS 7 build, and Node 22 E2E tests
         run: npm test

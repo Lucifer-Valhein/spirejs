@@ -23,7 +23,7 @@ export interface CanActivate {
   canActivate(context: ExecutionContext): boolean | Promise<boolean>;
 }
 
-export interface AetherInterceptor {
+export interface SpireInterceptor {
   intercept<T = unknown>(context: ExecutionContext, next: () => Promise<T>): Promise<T>;
 }
 
@@ -45,7 +45,7 @@ export interface GraphNode {
 }
 
 export interface GraphSnapshot {
-  framework: 'aether';
+  framework: 'spirejs';
   version: string;
   nodes: GraphNode[];
 }
@@ -54,10 +54,10 @@ export interface GraphSnapshot {
  * Lightweight AOT container shell populated by compiler-generated `app.gen.ts`.
  * No runtime scanning or reflection occurs here.
  */
-export class AetherContainer {
+export class SpireContainer {
   private readonly instances = new Map<string, unknown>();
   private readonly ordered: unknown[] = [];
-  private graph: GraphSnapshot = { framework: 'aether', version: '0.2.0', nodes: [] };
+  private graph: GraphSnapshot = { framework: 'spirejs', version: '0.3.0', nodes: [] };
 
   register<T>(tokens: string[], instance: T): T {
     for (const token of tokens) {
@@ -69,7 +69,7 @@ export class AetherContainer {
 
   get<T>(token: string): T {
     if (!this.instances.has(token)) {
-      throw new Error(`[Aether] Token "${token}" is not registered in the AOT container.`);
+      throw new Error(`[SpireJS] Token "${token}" is not registered in the AOT container.`);
     }
     return this.instances.get(token) as T;
   }

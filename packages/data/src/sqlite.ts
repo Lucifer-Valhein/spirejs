@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { AetherContext, type TransactionManager } from '@aether/core';
+import { SpireContext, type TransactionManager } from '@spirejs/core';
 
 export interface SqliteTransactionHandle {
   readonly db: DatabaseSync;
@@ -11,7 +11,7 @@ export interface SqliteTransactionHandle {
  * or fall back to the provided DatabaseSync connection.
  */
 export function currentDatabase(fallback: DatabaseSync): DatabaseSync {
-  const tx = AetherContext.getTransaction<SqliteTransactionHandle>();
+  const tx = SpireContext.getTransaction<SqliteTransactionHandle>();
   return tx?.active ? tx.db : fallback;
 }
 

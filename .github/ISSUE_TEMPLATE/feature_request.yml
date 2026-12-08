@@ -22,4 +22,4 @@ body:
     attributes:
       label: Scope Check
       options:
-        - label: This belongs in Aether core/compiler (not a standalone third-party adapter).
+        - label: This belongs in SpireJS core/compiler (not a standalone third-party adapter).

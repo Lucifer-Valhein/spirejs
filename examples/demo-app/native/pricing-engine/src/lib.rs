@@ -1,5 +1,5 @@
 //! Polyglot Rust service compiled to WebAssembly and injected directly
-//! into Aether's TypeScript DI container via the `IPricingEngine` interface.
+//! into SpireJS's TypeScript DI container via the `IPricingEngine` interface.
 
 /// Calculates consignment platform fee in cents given price in cents and fee in basis points (e.g. 1500 = 15%).
 #[no_mangle]

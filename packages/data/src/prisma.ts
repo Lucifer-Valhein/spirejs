@@ -1,4 +1,4 @@
-import { AetherContext, type TransactionManager } from '@aether/core';
+import { SpireContext, type TransactionManager } from '@spirejs/core';
 
 export interface PrismaClientLike<TTx = unknown> {
   $transaction<T>(fn: (tx: TTx) => Promise<T>): Promise<T>;
@@ -9,7 +9,7 @@ export interface PrismaClientLike<TTx = unknown> {
  * or fall back to the root PrismaClient.
  */
 export function currentPrismaClient<TClient>(fallback: TClient): TClient {
-  return AetherContext.getTransaction<TClient>() ?? fallback;
+  return SpireContext.getTransaction<TClient>() ?? fallback;
 }
 
 /**

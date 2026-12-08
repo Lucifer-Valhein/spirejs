@@ -226,7 +226,7 @@ function analyzeClass(cls: ClassDeclaration, projectRoot: string): ComponentMeta
       wasmPath = opts.wasm;
     } else {
       throw new Error(
-        `[Aether Compiler Error] @NativeService on ${className} requires { wasm: "<path>" }.`,
+        `[SpireJS Compiler Error] @NativeService on ${className} requires { wasm: "<path>" }.`,
       );
     }
   }
@@ -263,7 +263,7 @@ function analyzeClass(cls: ClassDeclaration, projectRoot: string): ComponentMeta
         }
         if (!tokenName) {
           throw new Error(
-            `[Aether Compiler Error] Constructor parameter "${param.getName()}" of ${className} (${relativePath}) must have an explicit type annotation.`,
+            `[SpireJS Compiler Error] Constructor parameter "${param.getName()}" of ${className} (${relativePath}) must have an explicit type annotation.`,
           );
         }
         dependsOn.push(tokenName);
@@ -383,7 +383,7 @@ function analyzeClass(cls: ClassDeclaration, projectRoot: string): ComponentMeta
           }
 
           throw new Error(
-            `[Aether Compiler Error] Route parameter "${pName}" in ${className}.${methodName} (${relativePath}) must use Body<T>, Params<T>, Query<T>, Headers<T>, or Request.`,
+            `[SpireJS Compiler Error] Route parameter "${pName}" in ${className}.${methodName} (${relativePath}) must use Body<T>, Params<T>, Query<T>, Headers<T>, or Request.`,
           );
         }
 
@@ -439,7 +439,7 @@ export function analyzeProject(tsConfigFilePath: string, projectRoot: string): A
       const existing = providerMap.get(token);
       if (existing && existing.id !== comp.id) {
         throw new Error(
-          `[Aether Compiler Error] Ambiguous DI provider for token "${token}": both ${existing.className} (${existing.relativePath}) and ${comp.className} (${comp.relativePath}) provide it.`,
+          `[SpireJS Compiler Error] Ambiguous DI provider for token "${token}": both ${existing.className} (${existing.relativePath}) and ${comp.className} (${comp.relativePath}) provide it.`,
         );
       }
       providerMap.set(token, comp);
@@ -457,7 +457,7 @@ export function analyzeProject(tsConfigFilePath: string, projectRoot: string): A
     if (visiting.has(comp.id)) {
       const cycleStart = stack.indexOf(comp.id);
       const cycle = [...stack.slice(cycleStart), comp.id].join(' -> ');
-      throw new Error(`[Aether Compiler Error] Circular dependency detected: ${cycle}`);
+      throw new Error(`[SpireJS Compiler Error] Circular dependency detected: ${cycle}`);
     }
 
     visiting.add(comp.id);
@@ -469,7 +469,7 @@ export function analyzeProject(tsConfigFilePath: string, projectRoot: string): A
           continue;
         }
         throw new Error(
-          `[Aether Compiler Error] Unresolved dependency "${depToken}" required by ${comp.className} (${comp.relativePath}). Did you forget @Service(), @Repository(), or @NativeService()?`,
+          `[SpireJS Compiler Error] Unresolved dependency "${depToken}" required by ${comp.className} (${comp.relativePath}). Did you forget @Service(), @Repository(), or @NativeService()?`,
         );
       }
       visit(depComp, [...stack, comp.id]);

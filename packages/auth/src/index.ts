@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { UnauthorizedError, type CanActivate, type ExecutionContext } from '@aether/core';
+import { UnauthorizedError, type CanActivate, type ExecutionContext } from '@spirejs/core';
 
 /**
  * Pluggable authentication adapter contract.
@@ -41,7 +41,7 @@ function base64UrlDecode(str: string): Buffer {
 export class JwtService {
   constructor(private readonly secret: string) {
     if (!secret || secret.length < 16) {
-      throw new Error('[Aether Auth] JWT secret must be at least 16 characters.');
+      throw new Error('[SpireJS Auth] JWT secret must be at least 16 characters.');
     }
   }
 

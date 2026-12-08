@@ -1,7 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { BadRequestError, HttpError } from '@aether/core';
-import type { AetherApp, ServerHandle } from '../types.js';
+import { BadRequestError, HttpError } from '@spirejs/core';
+import type { SpireApp, ServerHandle } from '../types.js';
 
 function readNodeBodyBuffer(req: IncomingMessage, maxBytes: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -44,7 +44,7 @@ function parseUrlEncoded(text: string): Record<string, string> {
  * configurable payload limits, and lazy Web Standard Request construction.
  */
 export async function startNodeServer(
-  app: AetherApp,
+  app: SpireApp,
   options: { port: number; hostname: string },
 ): Promise<ServerHandle> {
   await app.init();

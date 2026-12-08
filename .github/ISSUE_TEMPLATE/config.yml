@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: GitHub Discussions (Q&A & Show and Tell)
-    url: https://github.com/Lucifer-Valhein/aether/discussions
-    about: Ask questions, share your Aether apps, or discuss community adapters.
+    url: https://github.com/Lucifer-Valhein/spirejs/discussions
+    about: Ask questions, share your SpireJS apps, or discuss community adapters.
   - name: Security Vulnerability Report
-    url: https://github.com/Lucifer-Valhein/aether/blob/main/SECURITY.md
+    url: https://github.com/Lucifer-Valhein/spirejs/blob/main/SECURITY.md
     about: Please report security issues privately via SECURITY.md.

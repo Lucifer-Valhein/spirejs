@@ -1,12 +1,12 @@
 import type {
-  AetherContainer,
-  AetherInterceptor,
+  SpireContainer,
+  SpireInterceptor,
   CanActivate,
   ExecutionContext,
-} from '@aether/core';
+} from '@spirejs/core';
 
 /**
- * Compile-time parameter binding types recognized by @aether/compiler-go.
+ * Compile-time parameter binding types recognized by @spirejs/compiler-go.
  * Zero runtime overhead — erased completely to plain types.
  */
 export type Body<T> = T;
@@ -37,7 +37,7 @@ export interface RouteDefinition {
   statusCode?: number;
   metadata?: Readonly<Record<string, unknown>>;
   guards?: CanActivate[];
-  interceptors?: AetherInterceptor[];
+  interceptors?: SpireInterceptor[];
   handler: (ctx: RouteContext) => Promise<unknown>;
 }
 
@@ -87,7 +87,7 @@ export interface StaticFilesOptions {
   cacheControl?: string;
 }
 
-export interface AetherAppOptions {
+export interface SpireAppOptions {
   globalPrefix?: GlobalPrefixOptions;
   cors?: boolean | CorsOptions;
   /** Built-in Helmet-style security headers (default: true). */
@@ -97,7 +97,7 @@ export interface AetherAppOptions {
   /** Pluggable telemetry/metrics hook for OpenTelemetry, Prometheus, Datadog, or Sentry. */
   onRequestComplete?: (metric: RequestMetric) => void;
   globalGuards?: CanActivate[];
-  globalInterceptors?: AetherInterceptor[];
+  globalInterceptors?: SpireInterceptor[];
   exceptionFilter?: ExceptionFilter;
   /** Maximum request body size in bytes (default: 50MB). */
   maxBodyBytes?: number;
@@ -121,11 +121,11 @@ export interface DispatchResult {
   rawResponse?: Response;
 }
 
-export interface AetherApp {
-  readonly container: AetherContainer;
+export interface SpireApp {
+  readonly container: SpireContainer;
   readonly routes: RouteDefinition[];
   readonly openApiSpec: Record<string, unknown>;
-  readonly options: AetherAppOptions;
+  readonly options: SpireAppOptions;
   /** Zero-allocation fast-path dispatcher used by Node.js adapter. */
   dispatch(input: DispatchInput): Promise<DispatchResult>;
   /** WinterTC Web Standard fetch handler — runs on Bun.serve(), Node.js, Deno, and Edge. */

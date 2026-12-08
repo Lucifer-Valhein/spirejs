@@ -1,4 +1,4 @@
-import { BadRequestError, NotFoundError, RateLimit, Service, Transactional } from '@aether/core';
+import { BadRequestError, NotFoundError, RateLimit, Service, Transactional } from '@spirejs/core';
 import type {
   CreateOrderInput,
   Currency,

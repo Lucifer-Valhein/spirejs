@@ -30,7 +30,7 @@ function resolveWasmFile(wasmPath: string, baseDir: string): string {
 export function loadWasmService<T extends object>(
   wasmPath: string,
   baseDir: string = process.cwd(),
-): T & { readonly __aether_wasm: WasmServiceMeta } {
+): T & { readonly __spire_wasm: WasmServiceMeta } {
   const absolutePath = resolveWasmFile(wasmPath, baseDir);
   const bytes = readFileSync(absolutePath);
   const module = new WebAssembly.Module(bytes);
@@ -38,7 +38,7 @@ export function loadWasmService<T extends object>(
   const exportsObj = instance.exports;
 
   const service: Record<string, unknown> = {
-    __aether_wasm: {
+    __spire_wasm: {
       wasmPath: absolutePath,
       exports: Object.keys(exportsObj),
     } satisfies WasmServiceMeta,
@@ -50,5 +50,5 @@ export function loadWasmService<T extends object>(
     }
   }
 
-  return service as T & { readonly __aether_wasm: WasmServiceMeta };
+  return service as T & { readonly __spire_wasm: WasmServiceMeta };
 }

@@ -1,7 +1,7 @@
 {
-  "name": "@aether/adapter-tests",
-  "version": "0.2.0",
-  "description": "Zero-dependency conformance test kit for verifying community & official Aether adapters (Cache, Storage, Auth, Queue, Transactions, Rate Limiting).",
+  "name": "@spirejs/adapter-tests",
+  "version": "0.3.0",
+  "description": "Zero-dependency conformance test kit for verifying community & official SpireJS adapters (Cache, Storage, Auth, Queue, Transactions, Rate Limiting).",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -12,20 +12,20 @@
     }
   },
   "dependencies": {
-    "@aether/auth": "*",
-    "@aether/core": "*",
-    "@aether/queues": "*",
-    "@aether/storage": "*"
+    "@spirejs/auth": "*",
+    "@spirejs/core": "*",
+    "@spirejs/queues": "*",
+    "@spirejs/storage": "*"
   },
   "devDependencies": {
-    "@aether/data": "*"
+    "@spirejs/data": "*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --test dist/test/builtin-adapters.test.js"
   },
   "keywords": [
-    "aether",
+    "spirejs",
     "adapter",
     "conformance",
     "testing",
@@ -40,7 +40,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Lucifer-Valhein/aether.git",
+    "url": "https://github.com/Lucifer-Valhein/spirejs.git",
     "directory": "packages/adapter-tests"
   }
 }

@@ -16,7 +16,7 @@ export interface SocketIoServerLike {
 }
 
 /**
- * Bridges a Socket.io Server instance directly onto Aether's RealtimeHub so
+ * Bridges a Socket.io Server instance directly onto SpireJS's RealtimeHub so
  * existing socket.io-client frontends work seamlessly with @WebSocketGateway() / @SubscribeMessage().
  */
 export function attachSocketIo(io: SocketIoServerLike, hub: RealtimeHub): void {

@@ -1,4 +1,4 @@
-import { AetherContext } from './context.js';
+import { SpireContext } from './context.js';
 import { InMemoryCacheAdapter, type CacheAdapter } from './cache.js';
 import { RateLimitError } from './errors.js';
 
@@ -20,12 +20,12 @@ export async function invokeTransactional<T>(
   fn: () => Promise<T>,
 ): Promise<T> {
   // Join existing active transaction if already inside one (Spring REQUIRED propagation)
-  if (AetherContext.getTransaction() !== undefined) {
+  if (SpireContext.getTransaction() !== undefined) {
     return fn();
   }
 
   return txManager.runInTransaction(async (tx) => {
-    return AetherContext.run({ transaction: tx }, fn);
+    return SpireContext.run({ transaction: tx }, fn);
   });
 }
 
@@ -38,7 +38,7 @@ export class InMemoryRateLimiter implements RateLimiterAdapter {
 
   consume(key: string, max: number, windowMs: number): void {
     const now = Date.now();
-    const tenant = AetherContext.tenantId();
+    const tenant = SpireContext.tenantId();
     const compositeKey = tenant ? `${tenant}:${key}` : key;
 
     const cutoff = now - windowMs;
@@ -86,7 +86,7 @@ export async function invokeCacheable<T>(
   fn: () => Promise<T>,
   cache: CacheAdapter = defaultCacheAdapter,
 ): Promise<T> {
-  const tenant = AetherContext.tenantId();
+  const tenant = SpireContext.tenantId();
   const argsKey = args.length > 0 ? ':' + JSON.stringify(args) : '';
   const compositeKey = `${tenant ? tenant + ':' : ''}${options.key}${argsKey}`;
 

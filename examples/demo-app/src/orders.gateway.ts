@@ -1,5 +1,5 @@
-import { SubscribeMessage, WebSocketGateway } from '@aether/core';
-import { RealtimeHub, type SocketClient } from '@aether/ws';
+import { SubscribeMessage, WebSocketGateway } from '@spirejs/core';
+import { RealtimeHub, type SocketClient } from '@spirejs/ws';
 
 @WebSocketGateway({ namespace: '/orders' })
 export class OrdersGateway {

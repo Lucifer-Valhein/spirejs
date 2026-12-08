@@ -1,5 +1,5 @@
-import { Repository, type LifecycleAware } from '@aether/core';
-import { currentDatabase, SqliteTransactionManager } from '@aether/data';
+import { Repository, type LifecycleAware } from '@spirejs/core';
+import { currentDatabase, SqliteTransactionManager } from '@spirejs/data';
 import type { Currency, IOrderRepository, OrderItemRecord, OrderRecord } from './contracts.js';
 
 @Repository()

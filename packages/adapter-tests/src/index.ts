@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {
-  AetherContext,
+  SpireContext,
   invokeTransactional,
   type CacheAdapter,
   type ExecutionContext,
   type RateLimiterAdapter,
   type TransactionManager,
-} from '@aether/core';
-import { createAuthGuard, type AuthAdapter } from '@aether/auth';
-import type { StorageAdapter } from '@aether/storage';
-import type { QueueDriver } from '@aether/queues';
+} from '@spirejs/core';
+import { createAuthGuard, type AuthAdapter } from '@spirejs/auth';
+import type { StorageAdapter } from '@spirejs/storage';
+import type { QueueDriver } from '@spirejs/queues';
 
 export interface ConformanceReport {
   suite: string;
@@ -29,7 +29,7 @@ async function runChecks(
       checks.push(label);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      throw new Error(`[Aether Conformance: ${suite}] Failed "${label}": ${msg}`);
+      throw new Error(`[SpireJS Conformance: ${suite}] Failed "${label}": ${msg}`);
     }
   }
   return { suite, passed: checks.length, total: steps.length, checks };
@@ -51,7 +51,7 @@ function makeExecutionContext(headers: Record<string, string> = {}): ExecutionCo
 }
 
 /**
- * Verifies any CacheAdapter implementation against the Aether v1 CacheAdapter contract.
+ * Verifies any CacheAdapter implementation against the SpireJS v1 CacheAdapter contract.
  */
 export async function runCacheAdapterConformance(
   factory: () => CacheAdapter | Promise<CacheAdapter>,
@@ -63,36 +63,36 @@ export async function runCacheAdapterConformance(
       [
         'returns undefined for missing keys',
         async () => {
-          const miss = await cache.get('aether:conformance:missing');
+          const miss = await cache.get('spire:conformance:missing');
           assert.equal(miss, undefined);
         },
       ],
       [
         'stores and retrieves primitive and structured JSON values',
         async () => {
-          await cache.set('aether:conformance:str', 'hello', 5_000);
-          assert.equal(await cache.get<string>('aether:conformance:str'), 'hello');
+          await cache.set('spire:conformance:str', 'hello', 5_000);
+          assert.equal(await cache.get<string>('spire:conformance:str'), 'hello');
 
           const payload = { id: 42, tags: ['aot', 'ts7'], nested: { ok: true } };
-          await cache.set('aether:conformance:obj', payload, 5_000);
-          assert.deepEqual(await cache.get('aether:conformance:obj'), payload);
+          await cache.set('spire:conformance:obj', payload, 5_000);
+          assert.deepEqual(await cache.get('spire:conformance:obj'), payload);
         },
       ],
       [
         'deletes existing keys cleanly',
         async () => {
-          await cache.set('aether:conformance:del', 123, 5_000);
-          await cache.del('aether:conformance:del');
-          assert.equal(await cache.get('aether:conformance:del'), undefined);
+          await cache.set('spire:conformance:del', 123, 5_000);
+          await cache.del('spire:conformance:del');
+          assert.equal(await cache.get('spire:conformance:del'), undefined);
         },
       ],
       [
         'honors short TTL expiration',
         async () => {
-          await cache.set('aether:conformance:ttl', 'ephemeral', 35);
-          assert.equal(await cache.get('aether:conformance:ttl'), 'ephemeral');
+          await cache.set('spire:conformance:ttl', 'ephemeral', 35);
+          assert.equal(await cache.get('spire:conformance:ttl'), 'ephemeral');
           await new Promise((r) => setTimeout(r, 60));
-          assert.equal(await cache.get('aether:conformance:ttl'), undefined);
+          assert.equal(await cache.get('spire:conformance:ttl'), undefined);
         },
       ],
     ]);
@@ -102,7 +102,7 @@ export async function runCacheAdapterConformance(
 }
 
 /**
- * Verifies any StorageAdapter implementation against the Aether v1 StorageAdapter contract.
+ * Verifies any StorageAdapter implementation against the SpireJS v1 StorageAdapter contract.
  */
 export async function runStorageAdapterConformance(
   factory: () => StorageAdapter | Promise<StorageAdapter>,
@@ -122,11 +122,11 @@ export async function runStorageAdapterConformance(
         'puts and reads UTF-8 string payloads with nested key paths',
         async () => {
           const key = 'conformance/nested/hello.txt';
-          await storage.put(key, 'aether-storage-ok', { contentType: 'text/plain' });
+          await storage.put(key, 'spire-storage-ok', { contentType: 'text/plain' });
           assert.equal(await storage.exists(key), true);
           const buf = await storage.get(key);
           assert.ok(Buffer.isBuffer(buf), 'get() must return a Buffer');
-          assert.equal(buf.toString('utf8'), 'aether-storage-ok');
+          assert.equal(buf.toString('utf8'), 'spire-storage-ok');
         },
       ],
       [
@@ -208,7 +208,7 @@ export async function runAuthAdapterConformance<TUser = Record<string, unknown>>
 }
 
 /**
- * Verifies any QueueDriver implementation against the Aether v1 QueueDriver contract.
+ * Verifies any QueueDriver implementation against the SpireJS v1 QueueDriver contract.
  */
 export async function runQueueDriverConformance(
   factory: () => QueueDriver | Promise<QueueDriver>,
@@ -251,7 +251,7 @@ export async function runQueueDriverConformance(
 }
 
 /**
- * Verifies any TransactionManager implementation against Aether's AsyncLocalStorage propagation contract.
+ * Verifies any TransactionManager implementation against SpireJS's AsyncLocalStorage propagation contract.
  */
 export async function runTransactionManagerConformance(
   factory: () => TransactionManager | Promise<TransactionManager>,
@@ -261,16 +261,16 @@ export async function runTransactionManagerConformance(
   try {
     return await runChecks('TransactionManager', [
       [
-        'starts a transaction, binds tx into AetherContext, and returns fn result',
+        'starts a transaction, binds tx into SpireContext, and returns fn result',
         async () => {
           let seenTx: unknown;
           const result = await invokeTransactional(txManager, async () => {
-            seenTx = AetherContext.getTransaction();
+            seenTx = SpireContext.getTransaction();
             return 'committed';
           });
           assert.equal(result, 'committed');
-          assert.ok(seenTx !== undefined, 'transaction handle must be visible in AetherContext');
-          assert.equal(AetherContext.getTransaction(), undefined, 'tx must clear after scope exits');
+          assert.ok(seenTx !== undefined, 'transaction handle must be visible in SpireContext');
+          assert.equal(SpireContext.getTransaction(), undefined, 'tx must clear after scope exits');
         },
       ],
       [
@@ -279,9 +279,9 @@ export async function runTransactionManagerConformance(
           let outerTx: unknown;
           let innerTx: unknown;
           await invokeTransactional(txManager, async () => {
-            outerTx = AetherContext.getTransaction();
+            outerTx = SpireContext.getTransaction();
             await invokeTransactional(txManager, async () => {
-              innerTx = AetherContext.getTransaction();
+              innerTx = SpireContext.getTransaction();
             });
           });
           assert.ok(outerTx !== undefined);
@@ -298,7 +298,7 @@ export async function runTransactionManagerConformance(
               }),
             /forced rollback/,
           );
-          assert.equal(AetherContext.getTransaction(), undefined);
+          assert.equal(SpireContext.getTransaction(), undefined);
         },
       ],
     ]);
@@ -308,7 +308,7 @@ export async function runTransactionManagerConformance(
 }
 
 /**
- * Verifies any RateLimiterAdapter implementation against the Aether v1 RateLimiterAdapter contract.
+ * Verifies any RateLimiterAdapter implementation against the SpireJS v1 RateLimiterAdapter contract.
  */
 export async function runRateLimiterConformance(
   factory: () => RateLimiterAdapter | Promise<RateLimiterAdapter>,
